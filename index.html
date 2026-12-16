@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مُجرّب | جرّب فكرتك قبل تنفيذها</title>
+  <link rel="apple-touch-icon" href="14CA252B-7AD0-4E7F-8370-E370A62C1E26.jpeg" />
+  <link rel="icon" href="14CA252B-7AD0-4E7F-8370-E370A62C1E26.jpeg" />
+  <style>
+    :root {
+      --burgundy: #5a1626;
+      --burgundy-dark: #3b0c18;
+      --burgundy-soft: #7d253a;
+      --cream: #faf6f2;
+      --cream-2: #f4ece6;
+      --card: rgba(255, 255, 255, 0.94);
+      --text: #211518;
+      --muted: #68555a;
+      --border: #e7d8dc;
+      --success-bg: #eef7f1;
+      --success-text: #1c6b3b;
+      --bg-photo: url("14CA252B-7AD0-4E7F-8370-E370A62C1E26.jpeg");
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        linear-gradient(180deg, rgba(250, 246, 242, 0.84), rgba(244, 236, 230, 0.9)),
+        var(--bg-photo) center / cover fixed no-repeat;
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 76px;
+      min-height: 100vh;
+    }
+
+    .intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(145deg, var(--burgundy-dark), var(--burgundy));
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      overflow: hidden;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .intro-splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-word-wrap {
+      width: 100%;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .intro-word {
+      display: inline-block;
+      font-size: clamp(2.1rem, 8.5vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      animation: introSlideGo 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes introSlideGo {
+      0% {
+        transform: translateX(70vw) scale(0.95);
+        opacity: 0;
+      }
+      22% {
+        transform: translateX(0) scale(1.05);
+        opacity: 1;
+      }
+      68% {
+        transform: translateX(-12vw) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(-85vw) scale(0.96);
+        opacity: 0;
+      }
+    }
+
+    .skip-intro-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ticker {
+      background: var(--burgundy-dark);
+      color: #fff;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      font-size: 0.88rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .ticker-track {
+      display: inline-block;
+      padding-right: 100%;
+      animation: moveTicker 20s linear infinite;
+    }
+
+    @keyframes moveTicker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    header {
+      background:
+        linear-gradient(135deg, rgba(90, 22, 38, 0.9), rgba(59, 12, 24, 0.93)),
+        var(--bg-photo) center / cover no-repeat;
+      color: #fff;
+      padding: 30px 18px 36px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(59, 12, 24, 0.16);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+      font-weight: 900;
+    }
+
+    header p {
+      max-width: 600px;
+      margin: 0 auto 18px;
+      font-size: 0.98rem;
+      color: #f8eef0;
+    }
+
+    .hero-actions, .view-switch {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .view-switch {
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--burgundy-dark);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+    }
+
+    .btn-primary {
+      background: var(--burgundy);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: #f5ebee;
+      color: var(--burgundy-dark);
+      border: 1px solid #e6d3d8;
+    }
+
+    .btn-active {
+      outline: 2px solid #fff;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 36px;
+      transition: max-width 0.25s ease;
+    }
+
+    .container.mobile-frame {
+      max-width: 430px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(250, 246, 242, 0.93)),
+        var(--bg-photo) center / cover no-repeat;
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      margin-top: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 34px rgba(59, 12, 24, 0.14);
+    }
+
+    section {
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 1.22rem;
+      color: var(--burgundy-dark);
+      font-weight: 800;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(59, 12, 24, 0.04);
+    }
+
+    .stat-num {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--burgundy);
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px;
+      box-shadow: 0 3px 12px rgba(59, 12, 24, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-top-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      background: #f8eff2;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--burgundy-dark);
+    }
+
+    .card p {
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    .features-list {
+      list-style: none;
+      margin-top: 8px;
+      display: grid;
+      gap: 5px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .features-list li::before {
+      content: "• ";
+      color: var(--burgundy);
+      font-weight: 900;
+    }
+
+    .step-num {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--burgundy);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--burgundy-dark);
+      margin: 6px 0;
+    }
+
+    .sandbox {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--burgundy);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 26px rgba(59, 12, 24, 0.09);
+    }
+
+    .sandbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sandbox-tag {
+      font-size: 0.8rem;
+      background: #f5ebee;
+      color: var(--burgundy-dark);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .demo-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .demo-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #fdf9fa;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f5ebee;
+      color: var(--burgundy-dark);
+    }
+
+    .status-done {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .box {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 3px 12px rgba(59, 12, 24, 0.04);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin: 8px 0 4px;
+      color: var(--burgundy-dark);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d9c7cc;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(90, 22, 38, 0.25);
+      border-color: var(--burgundy);
+    }
+
+    .output-box {
+      margin-top: 14px;
+      background: #fdf9fa;
+      border: 1px dashed var(--burgundy-soft);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.9rem;
+      white-space: pre-line;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .copy-msg {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--burgundy);
+      font-weight: 700;
+      min-height: 20px;
+    }
+
+    .faq-item {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .faq-item strong {
+      display: block;
+      color: var(--burgundy-dark);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .faq-item span {
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 20px 14px 28px;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 8px;
+      gap: 4px;
+    }
+
+    .bottom-bar a, .bottom-bar button {
+      background: transparent;
+      border: none;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 9px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .bottom-bar a:hover, .bottom-bar button:hover {
+      background: #f5ebee;
+      color: var(--burgundy-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="intro-splash" id="introSplash">
+    <div class="intro-word-wrap">
+      <div class="intro-word" id="introWord">مُجرّب</div>
+    </div>
+    <button class="skip-intro-btn" type="button" onclick="dismissIntro()">ادخل على طول</button>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      مُجرّب — لا تغامر بفكرتك قبل تشوفها قدامك • 5 نماذج تفاعلية تجربها بنفسك • باقات تبدأ من 70 ريال • حياك سناب t1seq_h
+    </div>
+  </div>
+
+  <header id="top">
+    <div class="badge">من الفكرة إلى التجربة</div>
+    <h1>مُجرّب</h1>
+    <p>عندك فكرة تطبيق أو موقع؟ نسوّي لك نسخة تجريبية تشوف شكلها وحركتها وتجربها بنفسك قبل تبدأ الشغل الكبير.</p>
+    <div class="hero-actions">
+      <a href="#demos" class="btn btn-light">جرّب النماذج (5)</a>
+      <a href="#packages" class="btn btn-outline">الباقات والأسعار</a>
+      <a href="#order" class="btn btn-outline">اطلب نسختك</a>
+    </div>
+    <div class="view-switch">
+      <button type="button" class="btn btn-outline btn-active" id="desktopViewBtn" onclick="setViewMode('desktop')">شكل المكتب</button>
+      <button type="button" class="btn btn-outline" id="mobileViewBtn" onclick="setViewMode('mobile')">شكل الجوال</button>
+      <button type="button" class="btn btn-outline" onclick="replayIntro()">أعد الحركة</button>
+    </div>
+  </header>
+
+  <main class="container" id="mainContainer">
+    <section>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num">5 نماذج</div>
+          <div class="stat-label">تقدر تضغط وتجربها الحين</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">70 ريال</div>
+          <div class="stat-label">بداية النسخة السريعة</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">جوال ومكتب</div>
+          <div class="stat-label">شوف كيف تطلع على الشاشتين</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">ثواني</div>
+          <div class="stat-label">جهّز رسالتك وانسخها للسناب</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sandboxHost" class="sandbox" style="display: none;"></section>
+
+    <section id="demos">
+      <div class="section-head">
+        <h2 class="section-title">النماذج التفاعلية</h2>
+        <span class="section-sub">اضغط «جرّبها الحين» واختبر الشاشة بنفسك</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="card-top-tag">عملاء</span>
+            <h3>1. متابعة العملاء</h3>
+            <p>أضف اسم وبدّل الحالة بين جديد ومتابعة ومؤكد وشوف كيف تمشي الحركة.</p>
+          </div>
+          <div class="actions-row" style="margin-top:0;">
+            <button class="btn btn-primary" onclick="openDemo('customers')">جرّبها الحين</button>
+            <button class="btn btn-soft" onclick="selectIdeaForOrder('متابعة عملاء', 'نظام متابعة')">أبي مثلها</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-top-tag">طلبات</span>
+            <h3>2. قائمة طلبات وحساب</h3>
+            <p>حط عنصر وسعره وشف كيف يجمع لك الإجمالي على طول.</p>
+          </div>
+          <div class="actions-row" style="margin-top:0;">
+            <button class="btn btn-primary" onclick="openDemo('orders')">جرّبها الحين</button>
+            <button class="btn btn-soft" onclick="selectIdeaForOrder('قائمة طلبات', 'قائمة وطلبات')">أبي مثلها</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-top-tag">مواعيد</span>
+            <h3>3. حجز مواعيد</h3>
+            <p>سجّل اسم ووقت وخدمة وشوف قائمة المواعيد تنضاف قدامك.</p>
+          </div>
+          <div class="actions-row" style="margin-top:0;">
+            <button class="btn btn-primary" onclick="openDemo('bookings')">جرّبها الحين</button>
+            <button class="btn btn-soft" onclick="selectIdeaForOrder('حجز مواعيد', 'حجز ومواعيد')">أبي مثلها</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-top-tag">مهام</span>
+            <h3>4. متابعة المهام</h3>
+            <p>اكتب مهمة وغيّرها إلى مكتملة عشان تشوف ترتيب الشغل.</p>
+          </div>
+          <div class="actions-row" style="margin-top:0;">
+            <button class="btn btn-primary" onclick="openDemo('tasks')">جرّبها الحين</button>
+            <button class="btn btn-soft" onclick="selectIdeaForOrder('متابعة مهام', 'متابعة مهام')">أبي مثلها</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-top-tag">فكرتك</span>
+            <h3>5. جرّب فكرتك هنا</h3>
+            <p>اكتب اسم فكرتك وهدفها وشف بطاقة المعاينة تطلع لك فوراً.</p>
+          </div>
+          <div class="actions-row" style="margin-top:0;">
+            <button class="btn btn-primary" onclick="openDemo('custom')">جرّبها الحين</button>
+            <button class="btn btn-soft" onclick="selectIdeaForOrder('فكرة خاصة', 'فكرة مخصصة')">أبي مثلها</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="section-head">
+        <h2 class="section-title">كيف نشتغل؟</h2>
+        <span class="section-sub">بسيطة وواضحة بدون لف ودوران</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <div class="step-num">1</div>
+            <h3>تقول لنا فكرتك</h3>
+            <p>توضح وش تبي يطلع في الشاشة وأي باقة تناسب ميزانيتك.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="step-num">2</div>
+            <h3>نسوّي لك النسخة التجريبية</h3>
+            <p>نرتب لك واجهة تفاعلية تشوف فيها فكرتك حية على الجوال والمكتب.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="step-num">3</div>
+            <h3>تجرّب وتعدّل</h3>
+            <p>تقلّب فيها، تشوف اللي يعجبك، ونضبط أي تعديل تبيه.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="section-head">
+        <h2 class="section-title">الباقات</h2>
+        <span class="section-sub">تبدأ من 70 ريال</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="card-top-tag">خفيفة وسريعة</span>
+            <h3>نسخة تجريبية سريعة</h3>
+            <div class="price">70 – 95 ريال</div>
+            <p>حلوة لو تبي تختبر فكرة مباشرة بواجهة خفيفة وأزرار شغالة.</p>
+            <ul class="features-list">
+              <li>تشتغل على الجوال والمكتب</li>
+              <li>أزرار وتجربة مباشرة للفكرة</li>
+              <li>مناسبة للبداية السريعة</li>
+            </ul>
+          </div>
+          <button class="btn btn-soft" onclick="selectPackageForOrder('نسخة تجريبية سريعة (70 – 95 ريال)')">اختار السريعة</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-top-tag">أوسع وتفاصيل أكثر</span>
+            <h3>نسخة تجريبية مخصصة</h3>
+            <div class="price">100 – 150 ريال</div>
+            <p>مناسبة لو فكرتك فيها أقسام أكثر وتفاصيل تبي تعرضها بشكل مرتب.</p>
+            <ul class="features-list">
+              <li>أقسام وتفاصيل على حسب فكرتك</li>
+              <li>عرض أوضح للعملاء أو الشركاء</li>
+              <li>مرونة أكبر في الشكل والحركة</li>
+            </ul>
+          </div>
+          <button class="btn btn-soft" onclick="selectPackageForOrder('نسخة تجريبية مخصصة (100 – 150 ريال)')">اختار المخصصة</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="section-head">
+        <h2 class="section-title">جهّز رسالتك</h2>
+        <span class="section-sub">عبّئ الخانات وانسخها وأرسلها</span>
+      </div>
+      <div class="box">
+        <div class="form-grid">
+          <div>
+            <label for="ideaName">1. اسم الفكرة</label>
+            <input id="ideaName" type="text" placeholder="مثال: حجز مواعيد أو متابعة طلبات" />
+          </div>
+
+          <div>
+            <label for="ideaType">2. نوعها</label>
+            <select id="ideaType">
+              <option value="نظام متابعة">نظام متابعة</option>
+              <option value="قائمة وطلبات">قائمة وطلبات</option>
+              <option value="حجز ومواعيد">حجز ومواعيد</option>
+              <option value="متابعة مهام">متابعة مهام</option>
+              <option value="فكرة مخصصة">فكرة مخصصة</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pkgSelect">3. الباقة</label>
+            <select id="pkgSelect">
+              <option value="نسخة تجريبية سريعة (70 – 95 ريال)">نسخة تجريبية سريعة (70 – 95 ريال)</option>
+              <option value="نسخة تجريبية مخصصة (100 – 150 ريال)">نسخة تجريبية مخصصة (100 – 150 ريال)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="screenPref">4. الشاشة الأهم</label>
+            <select id="screenPref">
+              <option value="الجوال والمكتب معاً">الجوال والمكتب معاً</option>
+              <option value="تركيز على الجوال">تركيز على الجوال</option>
+              <option value="تركيز على المكتب">تركيز على المكتب</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="urgencyPref">5. الاستعجال</label>
+            <select id="urgencyPref">
+              <option value="عادي ومرتب">عادي ومرتب</option>
+              <option value="مستعجل">مستعجل</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="ideaNotes">6. وش تبي يطلع فيها؟</label>
+        <textarea id="ideaNotes" rows="3" placeholder="اكتب وش يخطر في بالك من أقسام أو أزرار أو فكرة..."></textarea>
+
+        <div class="output-box" id="orderPreview">هلا، أبي أطلب نسخة تجريبية من «مُجرّب»
+اسم الفكرة: نموذج متابعة حجوزات
+النوع: نظام متابعة
+الباقة: نسخة تجريبية سريعة (70 – 95 ريال)
+الشاشة الأهم: الجوال والمكتب معاً
+الاستعجال: عادي ومرتب
+التفاصيل: واجهة خفيفة ومرتبة لتجربة الفكرة</div>
+
+        <div class="actions-row">
+          <button class="btn btn-primary" id="copyBtn">انسخ الرسالة</button>
+          <a class="btn btn-soft" href="https://www.snapchat.com/add/t1seq_h" target="_blank" rel="noopener">سناب: t1seq_h</a>
+          <a class="btn btn-soft" href="tel:0556536316">جوال: 0556536316</a>
+        </div>
+        <div class="copy-msg" id="copyMsg"></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <h2 class="section-title">أسئلة تخطر على بالك</h2>
+        <span class="section-sub">ردود سريعة ومباشرة</span>
+      </div>
+      <div class="faq-item">
+        <strong>وش الفرق بين النسخة التجريبية والمشروع الكامل؟</strong>
+        <span>النسخة التجريبية تعطيك شكل الفكرة وحركتها قدامك عشان تتأكد منها قبل تروح للتنفيذ الكامل.</span>
+      </div>
+      <div class="faq-item">
+        <strong>تضبط على الجوال؟</strong>
+        <span>إيه نعم، وتقدر تضغط «شكل الجوال» فوق وتشوفها بعينك.</span>
+      </div>
+      <div class="faq-item">
+        <strong>كيف أطلب منك؟</strong>
+        <span>عبّئ الخانات تحت، انسخ الرسالة، وحوّل لي على السناب أو الجوال.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    مُجرّب — جرّب فكرتك قبل تنفيذها • سناب: t1seq_h • جوال: 0556536316
+  </footer>
+
+  <nav class="bottom-bar" aria-label="تنقل سريع">
+    <a href="#top">فوق</a>
+    <a href="#demos">النماذج</a>
+    <a href="#packages">الباقات</a>
+    <a href="#order">الطلب</a>
+    <button type="button" onclick="replayIntro()">الدخول</button>
+  </nav>
+
+  <script>
+    const introSplash = document.getElementById("introSplash");
+    let introTimer = null;
+    let introStarted = false;
+
+    function dismissIntro() {
+      if (introTimer) clearTimeout(introTimer);
+      if (!introSplash) return;
+      introSplash.classList.add("hide");
+      setTimeout(() => {
+        if (introSplash && introSplash.parentNode) {
+          introSplash.style.display = "none";
+        }
+      }, 550);
+    }
+
+    function startIntroAnimation(forceReplay = false) {
+      if (!introSplash) return;
+      if (introStarted && !forceReplay) return;
+      introStarted = true;
+      introSplash.style.display = "flex";
+      introSplash.classList.remove("hide");
+      const wordEl = document.getElementById("introWord");
+      if (wordEl) {
+        wordEl.style.animation = "none";
+        void wordEl.offsetWidth;
+        wordEl.style.animation = "introSlideGo 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards";
+      }
+      if (introTimer) clearTimeout(introTimer);
+      introTimer = setTimeout(dismissIntro, 2850);
+    }
+
+    function replayIntro() {
+      startIntroAnimation(true);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => startIntroAnimation(false));
+    window.addEventListener("load", () => startIntroAnimation(false));
+
+    const mainContainer = document.getElementById("mainContainer");
+    const desktopViewBtn = document.getElementById("desktopViewBtn");
+    const mobileViewBtn = document.getElementById("mobileViewBtn");
+
+    function setViewMode(mode) {
+      if (mode === "mobile") {
+        mainContainer.classList.add("mobile-frame");
+        mobileViewBtn.classList.add("btn-active");
+        desktopViewBtn.classList.remove("btn-active");
+        document.getElementById("screenPref").value = "تركيز على الجوال";
+      } else {
+        mainContainer.classList.remove("mobile-frame");
+        desktopViewBtn.classList.add("btn-active");
+        mobileViewBtn.classList.remove("btn-active");
+        document.getElementById("screenPref").value = "الجوال والمكتب معاً";
+      }
+      updatePreview();
+    }
+
+    const sandboxHost = document.getElementById("sandboxHost");
+
+    let customersData = [
+      { name: "أحمد السالم", status: "متابعة" },
+      { name: "سارة المنصور", status: "مؤكد" }
+    ];
+
+    let ordersData = [
+      { item: "نسخة تجريبية سريعة", price: 70 },
+      { item: "شاشة إضافية", price: 25 }
+    ];
+
+    let bookingsData = [
+      { client: "خالد العتيبي", time: "05:00 م", service: "معاينة فكرة" },
+      { client: "نورة الحربي", time: "07:30 م", service: "عرض واجهة" }
+    ];
+
+    let tasksData = [
+      { title: "تجهيز الواجهة", done: true },
+      { title: "تجربة الأزرار على الجوال", done: false }
+    ];
+
+    function openDemo(type) {
+      sandboxHost.style.display = "block";
+      renderDemo(type);
+      sandboxHost.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function closeDemo() {
+      sandboxHost.style.display = "none";
+      sandboxHost.innerHTML = "";
+    }
+
+    function renderDemo(type) {
+      if (type === "customers") {
+        sandboxHost.innerHTML = `
+          <div class="sandbox-top">
+            <div>
+              <span class="sandbox-tag">تجربة 1/5</span>
+              <h3 style="margin-top:4px; color:var(--burgundy-dark);">متابعة العملاء</h3>
+            </div>
+            <button class="btn btn-soft" onclick="closeDemo()">سكّر التجربة</button>
+          </div>
+          <label for="custInput">أضف اسم وجرّب</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="custInput" type="text" placeholder="مثال: فهد القحطاني" style="flex:1; min-width:180px;" />
+            <button class="btn btn-primary" onclick="addCustomer()">أضف</button>
+          </div>
+          <div class="demo-list" id="custList"></div>
+        `;
+        drawCustomers();
+      } else if (type === "orders") {
+        sandboxHost.innerHTML = `
+          <div class="sandbox-top">
+            <div>
+              <span class="sandbox-tag">تجربة 2/5</span>
+              <h3 style="margin-top:4px; color:var(--burgundy-dark);">قائمة طلبات وحساب</h3>
+            </div>
+            <button class="btn btn-soft" onclick="closeDemo()">سكّر التجربة</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="orderItemInput" type="text" placeholder="اسم العنصر" style="flex:2; min-width:150px;" />
+            <input id="orderPriceInput" type="number" min="1" placeholder="السعر" style="width:115px;" />
+            <button class="btn btn-primary" onclick="addOrderItem()">أضف</button>
+          </div>
+          <div class="demo-list" id="orderList"></div>
+        `;
+        drawOrders();
+      } else if (type === "bookings") {
+        sandboxHost.innerHTML = `
+          <div class="sandbox-top">
+            <div>
+              <span class="sandbox-tag">تجربة 3/5</span>
+              <h3 style="margin-top:4px; color:var(--burgundy-dark);">حجز مواعيد</h3>
+            </div>
+            <button class="btn btn-soft" onclick="closeDemo()">سكّر التجربة</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="bookNameInput" type="text" placeholder="الاسم" style="flex:1.5; min-width:140px;" />
+            <input id="bookTimeInput" type="text" placeholder="الوقت (مثال: 06:00 م)" style="flex:1; min-width:120px;" />
+            <input id="bookServiceInput" type="text" placeholder="الخدمة" style="flex:1; min-width:120px;" />
+            <button class="btn btn-primary" onclick="addBooking()">احجز</button>
+          </div>
+          <div class="demo-list" id="bookList"></div>
+        `;
+        drawBookings();
+      } else if (type === "tasks") {
+        sandboxHost.innerHTML = `
+          <div class="sandbox-top">
+            <div>
+              <span class="sandbox-tag">تجربة 4/5</span>
+              <h3 style="margin-top:4px; color:var(--burgundy-dark);">متابعة المهام</h3>
+            </div>
+            <button class="btn btn-soft" onclick="closeDemo()">سكّر التجربة</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="taskInput" type="text" placeholder="اكتب مهمة..." style="flex:1; min-width:180px;" />
+            <button class="btn btn-primary" onclick="addTask()">أضف مهمة</button>
+          </div>
+          <div class="demo-list" id="taskList"></div>
+        `;
+        drawTasks();
+      } else {
+        sandboxHost.innerHTML = `
+          <div class="sandbox-top">
+            <div>
+              <span class="sandbox-tag">تجربة 5/5</span>
+              <h3 style="margin-top:4px; color:var(--burgundy-dark);">جرّب فكرتك هنا</h3>
+            </div>
+            <button class="btn btn-soft" onclick="closeDemo()">سكّر التجربة</button>
+          </div>
+          <label for="liveTitle">اسم فكرتك</label>
+          <input id="liveTitle" type="text" placeholder="مثال: حجز مواعيد أو متجر بسيط" oninput="refreshCustomPreview()" />
+          <label for="liveGoal">وش تبي منها؟</label>
+          <input id="liveGoal" type="text" placeholder="مثال: أشوف شكلها قبل أبدأ" oninput="refreshCustomPreview()" />
+          <div class="output-box" id="liveCardBox">الفكرة: حجز مواعيد أو متجر بسيط
+الهدف: أشوف شكلها قبل أبدأ
+الحالة: جاهزة قدامك</div>
+        `;
+      }
+    }
+
+    function drawCustomers() {
+      const list = document.getElementById("custList");
+      if (!list) return;
+      list.innerHTML = customersData.map((c, idx) => `
+        <div class="demo-row">
+          <span><strong>${c.name}</strong> — <span class="status-pill">${c.status}</span></span>
+          <button class="btn btn-soft" onclick="toggleCustomer(${idx})">بدّل الحالة</button>
+        </div>
+      `).join("");
+    }
+
+    function addCustomer() {
+      const input = document.getElementById("custInput");
+      if (!input || !input.value.trim()) return;
+      customersData.unshift({ name: input.value.trim(), status: "جديد" });
+      input.value = "";
+      drawCustomers();
+    }
+
+    function toggleCustomer(idx) {
+      const nextMap = { "جديد": "متابعة", "متابعة": "مؤكد", "مؤكد": "جديد" };
+      customersData[idx].status = nextMap[customersData[idx].status] || "جديد";
+      drawCustomers();
+    }
+
+    function drawOrders() {
+      const list = document.getElementById("orderList");
+      if (!list) return;
+      const total = ordersData.reduce((sum, x) => sum + Number(x.price || 0), 0);
+      list.innerHTML = ordersData.map(x => `
+        <div class="demo-row">
+          <span>${x.item}</span>
+          <strong>${x.price} ريال</strong>
+        </div>
+      `).join("") + `
+        <div class="demo-row" style="background:#f5ebee;">
+          <strong>المجموع</strong>
+          <strong>${total} ريال</strong>
+        </div>
+      `;
+    }
+
+    function addOrderItem() {
+      const itemEl = document.getElementById("orderItemInput");
+      const priceEl = document.getElementById("orderPriceInput");
+      if (!itemEl || !priceEl) return;
+      const name = itemEl.value.trim();
+      const price = Number(priceEl.value);
+      if (!name || !price || price <= 0) return;
+      ordersData.push({ item: name, price });
+      itemEl.value = "";
+      priceEl.value = "";
+      drawOrders();
+    }
+
+    function drawBookings() {
+      const list = document.getElementById("bookList");
+      if (!list) return;
+      list.innerHTML = bookingsData.map(b => `
+        <div class="demo-row">
+          <span><strong>${b.client}</strong> — ${b.service}</span>
+          <span class="status-pill">${b.time}</span>
+        </div>
+      `).join("");
+    }
+
+    function addBooking() {
+      const nameEl = document.getElementById("bookNameInput");
+      const timeEl = document.getElementById("bookTimeInput");
+      const srvEl = document.getElementById("bookServiceInput");
+      if (!nameEl || !nameEl.value.trim()) return;
+      bookingsData.unshift({
+        client: nameEl.value.trim(),
+        time: (timeEl?.value || "").trim() || "لاحقاً",
+        service: (srvEl?.value || "").trim() || "معاينة"
+      });
+      nameEl.value = "";
+      if (timeEl) timeEl.value = "";
+      if (srvEl) srvEl.value = "";
+      drawBookings();
+    }
+
+    function drawTasks() {
+      const list = document.getElementById("taskList");
+      if (!list) return;
+      list.innerHTML = tasksData.map((t, idx) => `
+        <div class="demo-row">
+          <span><strong>${t.title}</strong> — <span class="status-pill ${t.done ? "status-done" : ""}">${t.done ? "خلصت" : "شغال عليها"}</span></span>
+          <button class="btn btn-soft" onclick="toggleTask(${idx})">بدّل</button>
+        </div>
+      `).join("");
+    }
+
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      if (!input || !input.value.trim()) return;
+      tasksData.unshift({ title: input.value.trim(), done: false });
+      input.value = "";
+      drawTasks();
+    }
+
+    function toggleTask(idx) {
+      tasksData[idx].done = !tasksData[idx].done;
+      drawTasks();
+    }
+
+    function refreshCustomPreview() {
+      const t = (document.getElementById("liveTitle")?.value || "").trim() || "حجز مواعيد أو متجر بسيط";
+      const g = (document.getElementById("liveGoal")?.value || "").trim() || "أشوف شكلها قبل أبدأ";
+      const box = document.getElementById("liveCardBox");
+      if (box) {
+        box.textContent = `الفكرة: ${t}\nالهدف: ${g}\nالحالة: جاهزة قدامك`;
+      }
+    }
+
+    const ideaName = document.getElementById("ideaName");
+    const ideaType = document.getElementById("ideaType");
+    const pkgSelect = document.getElementById("pkgSelect");
+    const screenPref = document.getElementById("screenPref");
+    const urgencyPref = document.getElementById("urgencyPref");
+    const ideaNotes = document.getElementById("ideaNotes");
+    const orderPreview = document.getElementById("orderPreview");
+    const copyBtn = document.getElementById("copyBtn");
+    const copyMsg = document.getElementById("copyMsg");
+
+    function updatePreview() {
+      const nameVal = ideaName.value.trim() || "نموذج متابعة حجوزات";
+      const typeVal = ideaType.value;
+      const pkgVal = pkgSelect.value;
+      const screenVal = screenPref.value;
+      const urgencyVal = urgencyPref.value;
+      const notesVal = ideaNotes.value.trim() || "واجهة خفيفة ومرتبة لتجربة الفكرة";
+
+      orderPreview.textContent =
+        `هلا، أبي أطلب نسخة تجريبية من «مُجرّب»\n` +
+        `اسم الفكرة: ${nameVal}\n` +
+        `النوع: ${typeVal}\n` +
+        `الباقة: ${pkgVal}\n` +
+        `الشاشة الأهم: ${screenVal}\n` +
+        `الاستعجال: ${urgencyVal}\n` +
+        `التفاصيل: ${notesVal}`;
+    }
+
+    function selectIdeaForOrder(title, typeVal) {
+      ideaName.value = title;
+      if (typeVal) ideaType.value = typeVal;
+      updatePreview();
+      document.getElementById("order").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function selectPackageForOrder(pkgText) {
+      pkgSelect.value = pkgText;
+      updatePreview();
+      document.getElementById("order").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    [ideaName, ideaType, pkgSelect, screenPref, urgencyPref, ideaNotes].forEach(el => {
+      el.addEventListener("input", updatePreview);
+      el.addEventListener("change", updatePreview);
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(orderPreview.textContent);
+        copyMsg.textContent = "تم نسخ الرسالة، رح أرسلها على السناب.";
+      } catch {
+        copyMsg.textContent = "انسخها من الصندوق فوق.";
+      }
+    });
+  </script>
+</body>
+</html>
