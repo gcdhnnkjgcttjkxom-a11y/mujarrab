@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مُجرّب — من الفكرة إلى التجربة</title>
+  <meta name="theme-color" content="#260b14" />
+  <style>
+    :root {
+      --bg: #1c070e;
+      --surface: #2d0e19;
+      --surface-2: #3d1423;
+      --card: #340f1d;
+      --text: #fff7f8;
+      --muted: #d9b8c2;
+      --accent: #e5a96b;
+      --accent-2: #b8325a;
+      --border: rgba(255, 220, 230, 0.14);
+      --ok: #2ecc71;
+      --danger: #ff5c77;
+      --radius: 18px;
+      --nav-h: 72px;
+    }
+    [data-theme="light"] {
+      --bg: #faf5f6;
+      --surface: #ffffff;
+      --surface-2: #f3e6ea;
+      --card: #ffffff;
+      --text: #240912;
+      --muted: #6c4a55;
+      --accent: #8c2344;
+      --accent-2: #5d122a;
+      --border: rgba(93, 18, 42, 0.14);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top right, rgba(184,50,90,0.22), transparent 45%), var(--bg);
+      color: var(--text);
+      padding-bottom: calc(var(--nav-h) + 28px);
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-m {
+      width: 42px; height: 42px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff; font-weight: 900; font-size: 22px;
+      display: grid; place-items: center; border: 1px solid var(--border);
+    }
+    .brand small { display: block; color: var(--muted); font-size: 11px; }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .pill, button, input, select, textarea {
+      font-family: inherit;
+    }
+    .pill {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 12px; font-size: 12px; cursor: pointer;
+    }
+    .btn {
+      background: linear-gradient(135deg, var(--accent-2), #8f1d42);
+      color: #fff; border: none; border-radius: 12px;
+      padding: 10px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn.gold { background: var(--accent); color: #1d070e; }
+    .btn.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn.sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 18px 16px; }
+    .section { display: none; animation: fade .2s ease; }
+    .section.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    .hero {
+      background: linear-gradient(135deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: 24px; display: grid; gap: 18px;
+    }
+    .hero h1 { margin: 0; font-size: clamp(24px, 4vw, 38px); line-height: 1.25; }
+    .hero p { margin: 0; color: var(--muted); max-width: 68ch; line-height: 1.7; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+    .stat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px;
+    }
+    .stat strong { display: block; font-size: 20px; color: var(--accent); }
+    .stat span { font-size: 12px; color: var(--muted); }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; align-items: center; }
+    .toolbar input, .toolbar select {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px;
+    }
+    .toolbar input { flex: 1; min-width: 190px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge {
+      background: rgba(229,169,107,0.16); color: var(--accent);
+      border: 1px solid rgba(229,169,107,0.35);
+      border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700;
+    }
+    .card h3 { margin: 0; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; flex: 1; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; }
+    .price { font-size: 18px; font-weight: 900; color: var(--accent); }
+    .old-price { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 11px; padding: 10px; font-size: 13px; }
+
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .qty { display: inline-flex; align-items: center; gap: 6px; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      height: var(--nav-h);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--accent); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(0,0,0,0.65); display: none; place-items: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; max-width: 540px; width: 100%; padding: 20px; max-height: 88vh; overflow: auto;
+    }
+    .toast {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      z-index: 90; background: var(--accent); color: #1d070e; font-weight: 800;
+      padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .22s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-m">م</div>
+      <div>
+        <strong>متجر مُجرّب</strong>
+        <small>من الفكرة إلى التجربة • سناب: t1seq_h</small>
+      </div>
+    </div>
+    <div class="pills">
+      <button class="pill" onclick="openCodeModal()">كود اليوم: MUJ10</button>
+      <button class="pill" onclick="toggleTheme()">🌓 مظهر</button>
+      <button class="pill" onclick="openAdminModal()" id="adminPill">🔒 الإدارة</button>
+      <button class="pill" onclick="go('cart')">🛒 <span id="topCartCount">0</span></button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <main class="container">
+    <!-- الرئيسية -->
+    <section id="sec-home" class="section active">
+      <div class="hero">
+        <span class="badge" style="width:max-content">نماذج أولية وتجريبية قبل التنفيذ</span>
+        <h1>قبل ما تنفّذها، جرّبها.</h1>
+        <p>خلّ فكرتك تبدأ بنموذج أولي وتجريبي، واكتشف شكلها وتجربتها على الجوال والمكتب قبل صرف ميزانية التنفيذ الكامل. اطلب نموذجاً، احسب التكلفة، أو اشترك بباقات الشركات (500 و900 ر.س) مع خصم <strong>MUJ10</strong>.</p>
+        <div class="card-actions">
+          <button class="btn gold" onclick="go('store')">تصفّح المتجر</button>
+          <button class="btn ghost" onclick="go('calc')">حاسبة المشروع</button>
+          <button class="btn ghost" onclick="copyText('t1seq_h', 'تم نسخ سناب t1seq_h')">نسخ سناب: t1seq_h</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>900 / 500</strong><span>اشتراك شركات (ر.س)</span></div>
+          <div class="stat"><strong id="statItemsCount">0</strong><span>منتج وباقة وإضافة</span></div>
+          <div class="stat"><strong>MUJ10</strong><span>خصم فوري 10%</span></div>
+          <div class="stat"><strong>t1seq_h</strong><span>القناة المعتمدة</span></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <h3>كيف تعمل مُجرّب؟</h3>
+        <div class="form-grid">
+          <div class="stat"><strong>1. اختر الفكرة</strong><span>حدد النموذج أو الباقة المناسبة لنشاطك.</span></div>
+          <div class="stat"><strong>2. جرّب وتأكد</strong><span>عاين الشكل والتدفق قبل التنفيذ الفعلي.</span></div>
+          <div class="stat"><strong>3. طبّق الخصم</strong><span>استخدم كود MUJ10 وأرسل الفاتورة لسناب t1seq_h.</span></div>
+          <div class="stat"><strong>4. توسّع بثقة</strong><span>أضف شاشات أو هوية iOS أو اشتراك شركات.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- المتجر -->
+    <section id="sec-store" class="section">
+      <h2>متجر النماذج والباقات</h2>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="ابحث عن نموذج، باقة، إضافة، أو اشتراك..." oninput="renderStore()" />
+        <select id="catFilter" onchange="renderStore()">
+          <option value="all">كل الأقسام</option>
+          <option value="باقات النماذج">باقات النماذج</option>
+          <option value="متاجر ومشاريع">متاجر ومشاريع</option>
+          <option value="إضافات وتعديلات">إضافات وتعديلات</option>
+          <option value="اشتراكات الشركات">اشتراكات الشركات</option>
+        </select>
+        <select id="sortFilter" onchange="renderStore()">
+          <option value="default">الترتيب الافتراضي</option>
+          <option value="low">الأقل سعراً</option>
+          <option value="high">الأعلى سعراً</option>
+        </select>
+      </div>
+      <div id="storeGrid" class="grid"></div>
+    </section>
+
+    <!-- حاسبة المشروع -->
+    <section id="sec-calc" class="section">
+      <h2>حاسبة المشروع التقديرية</h2>
+      <div class="panel">
+        <div class="form-grid">
+          <div>
+            <label>نوع النموذج</label>
+            <select id="calcBase" onchange="calcEstimate()">
+              <option value="70" data-name="الباقة السريعة — نموذج أولي">الباقة السريعة (70 ر.س)</option>
+              <option value="90" data-name="نموذج نظام حجز مواعيد">نظام حجز مواعيد (90 ر.س)</option>
+              <option value="85" data-name="نموذج منيو كافيه / مطعم">منيو كافيه / مطعم (85 ر.س)</option>
+              <option value="135" data-name="نموذج متجر إلكتروني مصغّر">متجر إلكتروني مصغّر (135 ر.س)</option>
+              <option value="120" data-name="الباقة المخصصة الشاملة">الباقة المخصصة الشاملة (120 ر.س)</option>
+              <option value="500" data-name="اشتراك الشركات الأساسي">اشتراك الشركات الأساسي (500 ر.س)</option>
+              <option value="900" data-name="اشتراك الشركات المتقدم">اشتراك الشركات المتقدم (900 ر.س)</option>
+            </select>
+          </div>
+          <div>
+            <label>عدد الشاشات الإضافية (25 ر.س / شاشة)</label>
+            <input id="calcScreens" type="number" min="0" max="20" value="1" oninput="calcEstimate()" />
+          </div>
+          <div>
+            <label>تركيب أيقونة وهوية iOS (20 ر.س)</label>
+            <select id="calcIos" onchange="calcEstimate()">
+              <option value="0">لا</option>
+              <option value="20">نعم (+20 ر.س)</option>
+            </select>
+          </div>
+          <div>
+            <label>تطبيق كود MUJ10 (خصم 10%)</label>
+            <select id="calcPromo" onchange="calcEstimate()">
+              <option value="1">نعم (خصم 10%)</option>
+              <option value="0">بدون خصم</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar" style="margin-top:16px">
+          <div class="stat" style="flex:1"><strong id="calcTotal">0 ر.س</strong><span>الإجمالي التقديري</span></div>
+          <button class="btn gold" onclick="addCalcToCart()">أضف التقدير إلى السلة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- المفضلة -->
+    <section id="sec-fav" class="section">
+      <h2>المفضلة</h2>
+      <div id="favGrid" class="grid"></div>
+    </section>
+
+    <!-- السلة -->
+    <section id="sec-cart" class="section">
+      <h2>السلة والفاتورة</h2>
+      <div class="panel">
+        <div id="cartItems"></div>
+        <div class="toolbar">
+          <input id="promoInput" type="text" placeholder="أدخل كود الخصم (مثال: MUJ10)" />
+          <button class="btn ghost" onclick="applyPromo()">تطبيق الكود</button>
+          <input id="clientNote" type="text" placeholder="ملاحظة العميل (اسم الفكرة / النشاط)" />
+        </div>
+        <div id="cartSummary" style="margin:12px 0; line-height:1.8"></div>
+        <div class="card-actions">
+          <button class="btn gold" onclick="generateInvoice()">توليد فاتورة لسناب t1seq_h</button>
+          <button class="btn ghost" onclick="clearCart()">تفريغ السلة</button>
+        </div>
+        <div id="invoiceBox" class="panel mono" style="margin-top:12px; display:none"></div>
+      </div>
+    </section>
+
+    <!-- الإدارة (تظهر عند فتح القفل) -->
+    <section id="sec-admin" class="section">
+      <h2>لوحة إدارة متجر مُجرّب</h2>
+      <div class="panel">
+        <h3>إضافة منتج / باقة جديدة</h3>
+        <div class="form-grid">
+          <div><label>الاسم</label><input id="admName" placeholder="مثال: نموذج لوحة تحكم" /></div>
+          <div><label>القسم</label>
+            <select id="admCat">
+              <option>باقات النماذج</option>
+              <option>متاجر ومشاريع</option>
+              <option>إضافات وتعديلات</option>
+              <option>اشتراكات الشركات</option>
+            </select>
+          </div>
+          <div><label>الشارة</label><input id="admBadge" placeholder="جديد / مميز" /></div>
+          <div><label>السعر (ر.س)</label><input id="admPrice" type="number" value="100" /></div>
+          <div><label>السعر السابق (اختياري)</label><input id="admOld" type="number" /></div>
+          <div><label>الوصف</label><input id="admDesc" placeholder="وصف مختصر للنموذج" /></div>
+        </div>
+        <button class="btn gold" style="margin-top:10px" onclick="adminAddProduct()">إضافة للمتجر</button>
+      </div>
+      <div class="panel">
+        <h3>أدوات البيانات والنسخ الاحتياطي</h3>
+        <div class="card-actions">
+          <button class="btn ghost" onclick="exportJSON()">تصدير JSON</button>
+          <button class="btn ghost" onclick="resetCatalog()">استعادة الافتراضي</button>
+          <button class="btn ghost" onclick="lockAdmin()">قفل الإدارة</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-sec="home" onclick="go('home')">🏠<span>الرئيسية</span></button>
+    <button class="nav-btn" data-sec="store" onclick="go('store')">🛍️<span>المتجر</span></button>
+    <button class="nav-btn" data-sec="calc" onclick="go('calc')">🧮<span>الحاسبة</span></button>
+    <button class="nav-btn" data-sec="fav" onclick="go('fav')">❤️<span>المفضلة (<span id="navFavCount">0</span>)</span></button>
+    <button class="nav-btn" data-sec="cart" onclick="go('cart')">🛒<span>السلة (<span id="navCartCount">0</span>)</span></button>
+  </nav>
+
+  <!-- نافذة تفاصيل -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+    <div id="modalContent" class="modal"></div>
+  </div>
+
+  <script>
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: "الباقة السريعة — نموذج أولي", cat: "باقات النماذج", badge: "الأكثر طلباً", price: 70, oldPrice: 95, desc: "واجهة تفاعلية خفيفة تشوف فيها فكرتك وتجربها على الجوال والمكتب." },
+      { id: 2, name: "الباقة المخصصة الشاملة", cat: "باقات النماذج", badge: "مميز", price: 120, oldPrice: 150, desc: "نموذج متكامل بأقسام متعددة وتفاصيل مخصصة لعرض فكرتك على العملاء." },
+      { id: 3, name: "نموذج نظام حجز مواعيد", cat: "باقات النماذج", badge: "عملي", price: 90, oldPrice: 120, desc: "واجهة حجز سريعة تختار فيها الخدمة والوقت وتشوف قائمة المواعيد." },
+      { id: 4, name: "نموذج منيو كافيه / مطعم", cat: "متاجر ومشاريع", badge: "رائج", price: 85, oldPrice: 110, desc: "منيو رقمي أنيق مع سلة طلب وحساب الإجمالي تلقائياً." },
+      { id: 5, name: "نموذج متجر إلكتروني مصغّر", cat: "متاجر ومشاريع", badge: "جديد", price: 135, oldPrice: 170, desc: "متجر كامل بسلة مشتريات وكود خصم وتوليد فاتورة للطلب المباشر." },
+      { id: 6, name: "شاشة / قسم إضافي لمشروعك", cat: "إضافات وتعديلات", badge: "إضافة", price: 25, oldPrice: null, desc: "أضف صفحة أو قسم جديد على أي نموذج أو باقة اخترتها." },
+      { id: 7, name: "تركيب أيقونة وهوية iOS", cat: "إضافات وتعديلات", badge: "سريع", price: 20, oldPrice: null, desc: "إضافة أيقونة مخصصة تظهر عند تثبيت الموقع على شاشة الآيفون." },
+      { id: 8, name: "اشتراك الشركات الأساسي", cat: "اشتراكات الشركات", badge: "شركات", price: 500, oldPrice: null, desc: "باقة نماذج أولية وواجهات تجريبية دورية للشركات والمنشآت الناشئة." },
+      { id: 9, name: "اشتراك الشركات المتقدم", cat: "اشتراكات الشركات", badge: "أوسع للشركات", price: 900, oldPrice: null, desc: "باقة موسّعة للشركات التي تختبر عدة نماذج أو شاشات وواجهات متعددة بأولوية أعلى." }
+    ];
+
+    const storeKey = "mujarrib_v1_";
+    let products = JSON.parse(localStorage.getItem(storeKey + "products") || "null") || DEFAULT_PRODUCTS;
+    let cart = JSON.parse(localStorage.getItem(storeKey + "cart") || "[]");
+    let favs = JSON.parse(localStorage.getItem(storeKey + "favs") || "[]");
+    let promoActive = localStorage.getItem(storeKey + "promo") === "MUJ10";
+    let adminPin = localStorage.getItem(storeKey + "pin") || "1366";
+    let adminUnlocked = false;
+
+    function saveState() {
+      localStorage.setItem(storeKey + "products", JSON.stringify(products));
+      localStorage.setItem(storeKey + "cart", JSON.stringify(cart));
+      localStorage.setItem(storeKey + "favs", JSON.stringify(favs));
+      localStorage.setItem(storeKey + "promo", promoActive ? "MUJ10" : "");
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyText(txt, msg) {
+      navigator.clipboard?.writeText(txt);
+      toast(msg || "تم النسخ");
+    }
+
+    function go(sec) {
+      if (sec === "admin" && !adminUnlocked) return openAdminModal();
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById("sec-" + sec)?.classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.sec === sec));
+      if (sec === "store") renderStore();
+      if (sec === "fav") renderFavs();
+      if (sec === "cart") renderCart();
+      if (sec === "calc") calcEstimate();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+    }
+
+    function updateCounters() {
+      const totalQty = cart.reduce((a, b) => a + b.qty, 0);
+      document.getElementById("topCartCount").textContent = totalQty;
+      document.getElementById("navCartCount").textContent = totalQty;
+      document.getElementById("navFavCount").textContent = favs.length;
+      document.getElementById("statItemsCount").textContent = products.length;
+    }
+
+    function renderStore() {
+      const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+      const cat = document.getElementById("catFilter")?.value || "all";
+      const sort = document.getElementById("sortFilter")?.value || "default";
+      let list = products.filter(p =>
+        (cat === "all" || p.cat === cat) &&
+        (!q || (p.name + p.desc + p.cat).toLowerCase().includes(q))
+      );
+      if (sort === "low") list.sort((a,b) => a.price - b.price);
+      if (sort === "high") list.sort((a,b) => b.price - a.price);
+
+      const grid = document.getElementById("storeGrid");
+      grid.innerHTML = list.map(p => {
+        const isFav = favs.includes(p.id);
+        return `
+          <article class="card">
+            <div class="card-top">
+              <span class="badge">${p.badge || p.cat}</span>
+              <button class="pill" onclick="toggleFav(${p.id})">${isFav ? "❤️" : "🤍"}</button>
+            </div>
+            <small style="color:var(--muted)">${p.cat}</small>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+            <div class="price-row">
+              <span class="price">${p.price} ر.س</span>
+              ${p.oldPrice ? `<span class="old-price">${p.oldPrice} ر.س</span>` : ""}
+            </div>
+            <div class="card-actions">
+              <button class="btn sm gold" onclick="addToCart(${p.id})">+ للسلة</button>
+              <button class="btn sm ghost" onclick="openDetails(${p.id})">تفاصيل</button>
+              ${adminUnlocked ? `<button class="btn sm ghost" onclick="deleteProduct(${p.id})">حذف</button>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("") || "<p>لا توجد نتائج مطابقة.</p>";
+    }
+
+    function openDetails(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("modalContent").innerHTML = `
+        <span class="badge">${p.cat}</span>
+        <h2 style="margin:10px 0 6px">${p.name}</h2>
+        <p style="color:var(--muted);line-height:1.7">${p.desc}</p>
+        <p class="price">${p.price} ر.س</p>
+        <div class="card-actions">
+          <button class="btn gold" onclick="addToCart(${p.id});closeModal()">أضف للسلة</button>
+          <button class="btn ghost" onclick="closeModal()">إغلاق</button>
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function openCodeModal() {
+      document.getElementById("modalContent").innerHTML = `
+        <h3>كود الخصم المعتمد: MUJ10</h3>
+        <p style="color:var(--muted)">خصم فوري 10% على السلة والحاسبة. تواصل مباشرة عبر سناب <strong>t1seq_h</strong>.</p>
+        <div class="card-actions">
+          <button class="btn gold" onclick="promoActive=true;saveState();renderCart();closeModal();toast('تم تفعيل MUJ10')">تفعيل في السلة</button>
+          <button class="btn ghost" onclick="copyText('MUJ10','تم نسخ الكود MUJ10')">نسخ الكود</button>
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function openAdminModal() {
+      if (adminUnlocked) return go("admin");
+      document.getElementById("modalContent").innerHTML = `
+        <h3>دخول الإدارة</h3>
+        <p style="color:var(--muted)">أدخل رمز الإدارة لإضافة أو حذف المنتجات.</p>
+        <input id="pinInput" type="password" placeholder="الرمز السري" />
+        <div class="card-actions" style="margin-top:10px">
+          <button class="btn gold" onclick="verifyPin()">دخول</button>
+          <button class="btn ghost" onclick="closeModal()">إلغاء</button>
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function verifyPin() {
+      if (document.getElementById("pinInput").value === adminPin) {
+        adminUnlocked = true;
+        document.getElementById("adminPill").textContent = "🔓 الإدارة";
+        closeModal();
+        go("admin");
+        toast("تم فتح وضع الإدارة");
+      } else {
+        toast("الرمز غير صحيح");
+      }
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      document.getElementById("adminPill").textContent = "🔒 الإدارة";
+      go("store");
+      toast("تم قفل الإدارة");
+    }
+
+    function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+
+    function toggleFav(id) {
+      favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+      saveState(); updateCounters(); renderStore(); renderFavs();
+    }
+
+    function renderFavs() {
+      const list = products.filter(p => favs.includes(p.id));
+      document.getElementById("favGrid").innerHTML = list.map(p => `
+        <article class="card">
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="price">${p.price} ر.س</div>
+          <div class="card-actions">
+            <button class="btn sm gold" onclick="addToCart(${p.id})">+ للسلة</button>
+            <button class="btn sm ghost" onclick="toggleFav(${p.id})">إزالة</button>
+          </div>
+        </article>
+      `).join("") || "<p>المفضلة فارغة حالياً.</p>";
+    }
+
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const found = cart.find(x => x.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+      saveState(); updateCounters(); toast("تمت الإضافة للسلة");
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(x => x.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+      saveState(); updateCounters(); renderCart();
+    }
+
+    function clearCart() { cart = []; saveState(); updateCounters(); renderCart(); }
+
+    function applyPromo() {
+      const code = (document.getElementById("promoInput").value || "").trim().toUpperCase();
+      promoActive = code === "MUJ10";
+      saveState(); renderCart();
+      toast(promoActive ? "تم تطبيق خصم MUJ10 (10%)" : "كود غير صالح");
+    }
+
+    function renderCart() {
+      const wrap = document.getElementById("cartItems");
+      if (!cart.length) {
+        wrap.innerHTML = "<p>السلة فارغة.</p>";
+        document.getElementById("cartSummary").innerHTML = "";
+        return;
+      }
+      wrap.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <div><strong>${i.name}</strong><br><small style="color:var(--muted)">${i.price} ر.س</small></div>
+          <div class="qty">
+            <button class="btn sm ghost" onclick="changeQty(${i.id},-1)">-</button>
+            <span>${i.qty}</span>
+            <button class="btn sm ghost" onclick="changeQty(${i.id},1)">+</button>
+          </div>
+        </div>
+      `).join("");
+      const sub = cart.reduce((a,b) => a + b.price * b.qty, 0);
+      const disc = promoActive ? +(sub * 0.1).toFixed(2) : 0;
+      const total = +(sub - disc).toFixed(2);
+      document.getElementById("cartSummary").innerHTML = `
+        المجموع الفرعي: <strong>${sub} ر.س</strong><br>
+        الخصم (${promoActive ? "MUJ10 - 10%" : "لا يوجد"}): <strong>-${disc} ر.س</strong><br>
+        الإجمالي النهائي: <strong style="color:var(--accent)">${total} ر.س</strong>
+      `;
+    }
+
+    function generateInvoice() {
+      if (!cart.length) return toast("السلة فارغة");
+      const sub = cart.reduce((a,b) => a + b.price * b.qty, 0);
+      const disc = promoActive ? +(sub * 0.1).toFixed(2) : 0;
+      const total = +(sub - disc).toFixed(2);
+      const note = document.getElementById("clientNote").value || "بدون ملاحظة";
+      const lines = [
+        "طلب من متجر مُجرّب (t1seq_h):",
+        ...cart.map(i => `- ${i.name} × ${i.qty} = ${i.price * i.qty} ر.س`),
+        `الخصم: -${disc} ر.س`,
+        `الإجمالي: ${total} ر.س`,
+        `ملاحظة: ${note}`
+      ].join("\n");
+      const box = document.getElementById("invoiceBox");
+      box.style.display = "block";
+      box.textContent = lines;
+      copyText(lines, "تم نسخ الفاتورة — أرسلها على سناب t1seq_h");
+    }
+
+    function calcEstimate() {
+      const sel = document.getElementById("calcBase");
+      const base = +sel.value;
+      const screens = Math.max(0, +document.getElementById("calcScreens").value || 0);
+      const ios = +document.getElementById("calcIos").value;
+      const usePromo = +document.getElementById("calcPromo").value;
+      let total = base + screens * 25 + ios;
+      if (usePromo) total = +(total * 0.9).toFixed(2);
+      document.getElementById("calcTotal").textContent = `${total} ر.س`;
+    }
+
+    function addCalcToCart() {
+      const sel = document.getElementById("calcBase");
+      const name = sel.options[sel.selectedIndex].dataset.name + " (مقدّر)";
+      const total = parseFloat(document.getElementById("calcTotal").textContent) || +sel.value;
+      cart.push({ id: Date.now(), name, price: total, qty: 1 });
+      saveState(); updateCounters(); go("cart"); toast("تمت إضافة التقدير للسلة");
+    }
+
+    function adminAddProduct() {
+      const name = document.getElementById("admName").value.trim();
+      const price = +document.getElementById("admPrice").value;
+      if (!name || !price) return toast("أدخل الاسم والسعر");
+      products.unshift({
+        id: Date.now(),
+        name,
+        cat: document.getElementById("admCat").value,
+        badge: document.getElementById("admBadge").value.trim() || "جديد",
+        price,
+        oldPrice: (+document.getElementById("admOld").value) || null,
+        desc: document.getElementById("admDesc").value.trim() || "نموذج تجريبي مخصص."
+      });
+      saveState(); updateCounters(); renderStore(); toast("تمت إضافة المنتج");
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      saveState(); updateCounters(); renderStore(); toast("تم الحذف");
+    }
+
+    function exportJSON() {
+      copyText(JSON.stringify(products, null, 2), "تم نسخ بيانات المتجر JSON");
+    }
+
+    function resetCatalog() {
+      products = [...DEFAULT_PRODUCTS];
+      saveState(); updateCounters(); renderStore(); toast("تمت الاستعادة");
+    }
+
+    updateCounters();
+    renderStore();
+    calcEstimate();
+  </script>
+</body>
+</html>
