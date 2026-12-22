@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://api.web3forms.com https://formspree.io; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.web3forms.com https://formspree.io;" />
+  <title>مُجرّب | Mujarrab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --ink: #17202a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --brand: #4f46e5;
+      --brand-soft: #eef2ff;
+      --accent: #0d9488;
+      --accent-soft: #f0fdfa;
+      --danger: #dc2626;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+    .topbar {
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      padding: 8px 14px;
+      text-align: center;
+      font-weight: 600;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 66px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      cursor: pointer;
+      margin-left: auto;
+    }
+    .search {
+      flex: 1 1 200px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-danger { background: #fef2f2; border-color: #fecaca; color: var(--danger); }
+
+    /* Splash / Welcome Screen */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: linear-gradient(160deg, #ffffff 0%, #eef2ff 52%, #f0fdfa 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity .25s ease;
+    }
+    .splash.hidden { opacity: 0; pointer-events: none; }
+    .splash-card {
+      width: min(500px, 100%);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 26px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    .hero {
+      padding: 20px 0 10px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 780px) { .hero { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 0;
+      align-items: center;
+    }
+    .chip {
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 14px;
+      padding-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb {
+      height: 108px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--brand-soft), var(--accent-soft));
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .hot-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #17202a;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .badge {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+    .price { font-weight: 800; color: var(--accent); font-size: 14px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    /* Bottom Mobile Bar + Floating Support Headset */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px;
+    }
+    .mobile-bar button {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .support-fab {
+      position: fixed;
+      bottom: 74px;
+      left: 16px;
+      z-index: 45;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(13, 148, 136, 0.35);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .drawer-backdrop, .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      z-index: 60;
+    }
+    .drawer-backdrop.open, .modal-backdrop.open { display: flex; justify-content: flex-end; }
+    .modal-backdrop.open { justify-content: center; align-items: center; padding: 14px; }
+    .drawer {
+      width: min(440px, 100vw);
+      height: 100%;
+      background: var(--card);
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal {
+      width: min(760px, 100%);
+      max-height: 90vh;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      overflow-y: auto;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+    }
+    .notice {
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      color: #115e59;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .security-note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .toast {
+      position: fixed;
+      bottom: 136px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 100;
+      transition: transform .25s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 8px; text-align: right; }
+  </style>
+</head>
+<body>
+  <!-- شاشة الترحيب الأولى -->
+  <div class="splash" id="splashScreen">
+    <div class="splash-card">
+      <div style="display:flex;justify-content:center;margin-bottom:12px;">
+        <svg width="64" height="64" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="11" fill="#4f46e5"/>
+          <path d="M9 23L15 13L20 20L27 11" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="27" cy="24" r="3" fill="#2dd4bf"/>
+        </svg>
+      </div>
+      <span class="badge" style="margin:0 auto 8px;display:inline-block;">إصدار محلي محسّن • PWA</span>
+      <h1 style="margin:4px 0 8px;font-size:28px;">أهلاً بك في مُجرّب</h1>
+      <p class="muted" style="margin:0 0 16px;">منصة خدمات رقمية وطلابية وتقنية بواجهة فاتحة، أكثر من 60 خدمة، حاسبة تقدير، وكوبون <strong>MUJ10</strong>. التواصل الحصري عبر سناب <strong>t1seq_h</strong>.</p>
+      <div class="security-note" style="margin-bottom:16px;text-align:right;">
+        تنبيه أمان: لا نطلب بيانات دفع أو كلمات مرور. رمز الإدارة محمي بتجزئة SHA-256 وقفل مؤقت بعد المحاولات الفاشلة.
+      </div>
+      <div class="row" style="justify-content:center;">
+        <button class="btn btn-primary" style="padding:11px 22px;font-size:15px;" onclick="enterApp()">دخول المنصة</button>
+        <button class="btn" onclick="openSupport()">خدمة العملاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="topbar" id="bannerText">خصم 10% بكود MUJ10 • التواصل الحصري عبر سناب t1seq_h</div>
+
+  <header>
+    <div class="wrap nav">
+      <div class="brand" onclick="resetView()">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#4f46e5"/>
+          <path d="M9 23L15 13L20 20L27 11" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="27" cy="24" r="3" fill="#2dd4bf"/>
+        </svg>
+        <span id="storeName">مُجرّب</span>
+      </div>
+      <input id="searchInput" class="search" placeholder="ابحث عن خدمة أو باقة..." oninput="renderServices()" />
+      <button class="btn" onclick="toggleFavOnly()" id="favBtn">المفضلة</button>
+      <button class="btn" onclick="openAdmin()">الإدارة</button>
+      <button class="btn btn-primary" onclick="openCart()">السلة (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="panel">
+        <span class="badge">واجهة فاتحة • حماية محلية معززة</span>
+        <h1 id="storeDesc" style="margin:8px 0 6px;font-size:24px;">منصة خدمات رقمية وطلابية وتقنية سريعة</h1>
+        <p class="muted" style="margin:0 0 12px;">أكثر من 60 خدمة جاهزة، حاسبة تقديرية للتطبيقات، وكوبون <strong>MUJ10</strong>. التواصل الحصري عبر سناب <strong>t1seq_h</strong>.</p>
+        <div class="row">
+          <button class="btn btn-accent" onclick="document.getElementById('calcPanel').scrollIntoView({behavior:'smooth'})">حاسبة التطبيقات</button>
+          <a class="btn" href="https://www.snapchat.com/add/t1seq_h" target="_blank" rel="noopener noreferrer">فتح سناب t1seq_h</a>
+          <button class="btn" onclick="showSplash()">شاشة الترحيب</button>
+        </div>
+      </div>
+      <div class="panel" id="calcPanel">
+        <div class="row" style="justify-content:space-between;">
+          <strong>حاسبة تقدير التطبيقات</strong>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="5" y="2" width="14" height="20" rx="3" stroke="#0d9488" stroke-width="2"/><path d="M9 7h6M9 11h6M9 15h3" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <select id="calcType" onchange="calcEstimate()">
+            <option value="1200,2500">تطبيق تعريفي / متجر بسيط</option>
+            <option value="2500,5500">تطبيق خدمات / حجوزات</option>
+            <option value="4500,9000">منصة متكاملة + لوحة تحكم</option>
+          </select>
+          <select id="calcScreens" onchange="calcEstimate()">
+            <option value="1">حتى 6 شاشات</option>
+            <option value="1.35">7 - 15 شاشة</option>
+            <option value="1.75">أكثر من 15 شاشة</option>
+          </select>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <label class="muted"><input type="checkbox" id="calcAuth" onchange="calcEstimate()" style="width:auto;" /> تسجيل دخول</label>
+          <label class="muted"><input type="checkbox" id="calcChat" onchange="calcEstimate()" style="width:auto;" /> إشعارات ودردشة</label>
+        </div>
+        <div class="row" style="justify-content:space-between;margin-top:10px;">
+          <strong class="price" id="calcResult">1,200 – 2,500 ر.س</strong>
+          <button class="btn btn-primary" onclick="addCalcToCart()">أضف التقدير للسلة</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="chips" id="catChips"></div>
+    <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+      <span class="muted" id="resultsCount"></span>
+      <select id="sortSelect" style="width:auto;" onchange="renderServices()">
+        <option value="default">ترتيب افتراضي</option>
+        <option value="asc">السعر: من الأقل للأعلى</option>
+        <option value="desc">السعر: من الأعلى للأقل</option>
+      </select>
+    </div>
+
+    <section class="grid" id="servicesGrid"></section>
+  </main>
+
+  <!-- زر سماعة خدمة العملاء في الزاوية -->
+  <button class="support-fab" onclick="openSupport()" aria-label="خدمة العملاء" title="خدمة العملاء">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M4 13a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-2v-6h4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 13h4v6H6a2 2 0 0 1-2-2v-4Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- شريط تنقل سفلي للجوال -->
+  <nav class="mobile-bar">
+    <button onclick="resetView()">الخدمات</button>
+    <button onclick="document.getElementById('calcPanel').scrollIntoView({behavior:'smooth'})">الحاسبة</button>
+    <button onclick="openSupport()">السماعة</button>
+    <button onclick="openCart()">السلة (<span id="cartCountMobile">0</span>)</button>
+  </nav>
+
+  <!-- نافذة خدمة العملاء (السماعة) -->
+  <div class="modal-backdrop" id="supportBackdrop" onclick="if(event.target===this)closeSupport()">
+    <div class="modal" style="max-width:520px;">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+        <h3 style="margin:0;">خدمة العملاء واسترجاع الطلبات</h3>
+        <button class="btn" onclick="closeSupport()">إغلاق</button>
+      </div>
+      <div class="notice" style="margin-bottom:12px;">
+        إذا ضاع عليك طلبك أو حذفت المحادثة أو عندك استفسار، اترك بريدك ورقمك هنا واكتب إنك تبي تكلمنا. لحفظ الطلبات الحقيقية وتأكيدها، التواصل الأساسي يظل عبر سناب <strong>t1seq_h</strong>.
+      </div>
+      <div class="row" style="flex-direction:column;align-items:stretch;">
+        <input id="supName" placeholder="اسمك (اختياري)" />
+        <input id="supEmail" type="email" placeholder="بريدك الإلكتروني (مثال: name@example.com)" />
+        <input id="supPhone" type="tel" placeholder="رقم جوالك (مثال: 05xxxxxxxx)" />
+        <textarea id="supMsg" rows="3" placeholder="اكتب تفاصيل الاستفسار أو رقم الطلب المفقود...">أبي أتواصل معكم بخصوص طلبي.</textarea>
+        <button class="btn btn-accent" onclick="sendSupportRequest()">إرسال الطلب + نسخ الملخص + فتح سناب</button>
+      </div>
+      <p class="muted" style="margin:10px 0 0;">ملاحظة: لو أضفت مفتاح Web3Forms/Formspree في الإعدادات راح يوصلك البريد والرقم مباشرة لصندوقك؛ وإلا يُحفظ محلياً في الإدارة ويُنسخ للسناب.</p>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" onclick="if(event.target===this)closeCart()">
+    <div class="drawer">
+      <div class="row" style="justify-content:space-between;">
+        <h3 style="margin:0;">سلة الطلبات</h3>
+        <button class="btn" onclick="closeCart()">إغلاق</button>
+      </div>
+      <div class="notice">لا يوجد دفع فوري داخل الموقع، ولا نطلب أي بيانات حساسة.</div>
+      <div id="cartItems"></div>
+      <div class="row">
+        <input id="couponInput" placeholder="كود الخصم (مثال: MUJ10)" />
+        <button class="btn" onclick="applyCoupon()">تطبيق</button>
+      </div>
+      <div id="cartTotals" class="panel" style="padding:12px;"></div>
+      <input id="orderName" placeholder="الاسم" />
+      <input id="orderType" placeholder="نوع الطلب (مثال: طلابي / تصميم / تقني)" />
+      <textarea id="orderNotes" rows="2" placeholder="ملاحظات إضافية"></textarea>
+      <button class="btn btn-accent" onclick="submitOrder()">حفظ الطلب + نسخ الملخص + فتح سناب</button>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal-backdrop" id="adminBackdrop" onclick="if(event.target===this)closeAdmin()">
+    <div class="modal">
+      <div class="row" style="justify-content:space-between;">
+        <h3 style="margin:0;">لوحة إدارة مُجرّب</h3>
+        <button class="btn" onclick="closeAdmin()">إغلاق</button>
+      </div>
+      <div id="adminLock">
+        <p class="muted">أدخل رمز PIN للدخول (الافتراضي: 2026 — يُنصح بتغييره من الإعدادات)</p>
+        <div class="row">
+          <input id="pinInput" type="password" placeholder="رمز PIN" />
+          <button class="btn btn-primary" onclick="unlockAdmin()">دخول</button>
+        </div>
+        <p class="muted" id="lockStatus" style="margin-top:8px;"></p>
+      </div>
+      <div id="adminBody" style="display:none;">
+        <div class="tabs">
+          <button class="btn" onclick="switchTab('orders')">الطلبات</button>
+          <button class="btn" onclick="switchTab('support')">رسائل السماعة</button>
+          <button class="btn" onclick="switchTab('services')">الخدمات</button>
+          <button class="btn" onclick="switchTab('coupons')">الكوبونات والشريط</button>
+          <button class="btn" onclick="switchTab('backup')">النسخ الاحتياطي</button>
+          <button class="btn" onclick="switchTab('settings')">الإعدادات والأمان</button>
+          <button class="btn" onclick="switchTab('logs')">سجل النشاطات</button>
+        </div>
+        <div id="tabContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CATEGORIES = ["الكل", "الخدمات الطلابية", "التصميم والمونتاج", "الباقات الجاهزة", "تطوير وتقنية"];
+    const HOT_IDS = new Set(["srv_1", "srv_2", "srv_18", "srv_31", "srv_46"]);
+    const STORAGE_KEY = "mujarrab_v2_state";
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    async function hashPin(pin, salt) {
+      const data = new TextEncoder().encode(`${salt}:${pin}`);
+      const buf = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function buildInitialServices() {
+      const bases = [
+        ["الخدمات الطلابية", "تنسيق بحث تخرج", 45, 120, "24–72 ساعة"],
+        ["الخدمات الطلابية", "كتابة سيرة ذاتية", 35, 90, "24 ساعة"],
+        ["الخدمات الطلابية", "إعداد عرض بوربوينت", 50, 140, "24–48 ساعة"],
+        ["الخدمات الطلابية", "تلخيص محاضرات ومراجع", 30, 85, "24 ساعة"],
+        ["الخدمات الطلابية", "تدقيق لغوي وتنسيق PDF", 25, 70, "12–24 ساعة"],
+        ["الخدمات الطلابية", "تصميم إنفوجرافيك تعليمي", 40, 110, "24–48 ساعة"],
+        ["الخدمات الطلابية", "جدول مراجعة واختبارات", 20, 60, "12 ساعة"],
+        ["الخدمات الطلابية", "إعداد خطة مشروع", 60, 160, "48 ساعة"],
+        ["الخدمات الطلابية", "تفريغ صوتي منظم", 40, 130, "24–48 ساعة"],
+        ["الخدمات الطلابية", "تنسيق ملف إنجاز إلكتروني", 55, 150, "48 ساعة"],
+        ["الخدمات الطلابية", "إعادة صياغة فقرات أكاديمية", 30, 75, "24 ساعة"],
+        ["الخدمات الطلابية", "تصميم غلاف تقرير احترافي", 25, 65, "12–24 ساعة"],
+        ["الخدمات الطلابية", "إعداد أسئلة تدريبية", 35, 95, "24 ساعة"],
+        ["الخدمات الطلابية", "مراجعة مراجع ومصادر", 30, 80, "24 ساعة"],
+        ["الخدمات الطلابية", "تجهيز ملصق علمي", 70, 180, "48 ساعة"],
+        ["التصميم والمونتاج", "تصميم شعار حديث", 120, 320, "48–72 ساعة"],
+        ["التصميم والمونتاج", "هوية بصرية مصغرة", 250, 650, "3–5 أيام"],
+        ["التصميم والمونتاج", "مونتاج ريلز وسناب", 70, 190, "24–48 ساعة"],
+        ["التصميم والمونتاج", "تصميم بوست سوشيال ميديا", 35, 90, "24 ساعة"],
+        ["التصميم والمونتاج", "تحريك لوقو Motion", 110, 280, "48–72 ساعة"],
+        ["التصميم والمونتاج", "تصميم غلاف يوتيوب", 45, 110, "24 ساعة"],
+        ["التصميم والمونتاج", "تعديل ألوان فيديو Color Grade", 60, 150, "24 ساعة"],
+        ["التصميم والمونتاج", "تصميم منيو رقمي", 90, 220, "48 ساعة"],
+        ["التصميم والمونتاج", "تصميم بطاقة أعمال رقمية", 40, 100, "24 ساعة"],
+        ["التصميم والمونتاج", "إزالة ضوضاء وتحسين صوت", 35, 85, "12–24 ساعة"],
+        ["التصميم والمونتاج", "تصميم بنر إعلاني", 50, 130, "24 ساعة"],
+        ["التصميم والمونتاج", "مونتاج فيديو تعريفي", 150, 420, "3–4 أيام"],
+        ["التصميم والمونتاج", "قوالب ستوري قابلة للتعديل", 65, 160, "24–48 ساعة"],
+        ["التصميم والمونتاج", "تصميم باقة هايلايت", 45, 105, "24 ساعة"],
+        ["التصميم والمونتاج", "إضافة ترجمة وعناوين فيديو", 50, 140, "24–48 ساعة"],
+        ["الباقات الجاهزة", "باقة طالب الشاملة", 140, 290, "48 ساعة"],
+        ["الباقات الجاهزة", "باقة بداية مشروع", 280, 590, "3–5 أيام"],
+        ["الباقات الجاهزة", "باقة صانع المحتوى", 220, 490, "2–4 أيام"],
+        ["الباقات الجاهزة", "باقة متجر سريع", 450, 950, "4–6 أيام"],
+        ["الباقات الجاهزة", "باقة الهوية والبرزنتيشن", 260, 540, "3–4 أيام"],
+        ["الباقات الجاهزة", "باقة السوشيال الشهرية", 500, 1100, "جدولة شهرية"],
+        ["الباقات الجاهزة", "باقة التخرج الكاملة", 190, 390, "48–72 ساعة"],
+        ["الباقات الجاهزة", "باقة إطلاق حملة", 320, 720, "3–5 أيام"],
+        ["الباقات الجاهزة", "باقة الملف التعريفي", 160, 330, "48 ساعة"],
+        ["الباقات الجاهزة", "باقة التقارير الدورية", 180, 370, "48 ساعة"],
+        ["الباقات الجاهزة", "باقة المونتاج الأسبوعي", 240, 520, "أسبوعي"],
+        ["الباقات الجاهزة", "باقة الفعاليات الرقمية", 290, 620, "3–4 أيام"],
+        ["الباقات الجاهزة", "باقة التدريب والتوثيق", 210, 440, "48–72 ساعة"],
+        ["الباقات الجاهزة", "باقة التجربة السريعة", 95, 190, "24 ساعة"],
+        ["الباقات الجاهزة", "باقة VIP المتكاملة", 750, 1500, "حسب النطاق"],
+        ["تطوير وتقنية", "صفحة هبوط سريعة", 350, 850, "2–4 أيام"],
+        ["تطوير وتقنية", "تطوير واجهة React", 600, 1400, "4–7 أيام"],
+        ["تطوير وتقنية", "إصلاح أخطاء CSS وJS", 90, 240, "24–48 ساعة"],
+        ["تطوير وتقنية", "تحسين سرعة الموقع", 140, 350, "24–48 ساعة"],
+        ["تطوير وتقنية", "ربط نماذج وحفظ محلي", 120, 290, "24–48 ساعة"],
+        ["تطوير وتقنية", "تحويل تصميم إلى كود", 280, 680, "3–5 أيام"],
+        ["تطوير وتقنية", "إعداد SEO أساسي", 150, 360, "24–48 ساعة"],
+        ["تطوير وتقنية", "بناء حاسبة أسعار تفاعلية", 180, 420, "48 ساعة"],
+        ["تطوير وتقنية", "تصميم لوحة تحكم بسيطة", 320, 780, "3–5 أيام"],
+        ["تطوير وتقنية", "مراجعة أمان الواجهة", 130, 310, "24–48 ساعة"],
+        ["تطوير وتقنية", "تهيئة PWA للجوال", 190, 450, "48 ساعة"],
+        ["تطوير وتقنية", "إعداد ملفات النشر", 80, 190, "24 ساعة"],
+        ["تطوير وتقنية", "تطوير مكون مخصص", 110, 260, "24–48 ساعة"],
+        ["تطوير وتقنية", "اختبار توافق المتصفحات", 95, 220, "24 ساعة"],
+        ["تطوير وتقنية", "توثيق كود المشروع", 85, 200, "24 ساعة"],
+        ["تطوير وتقنية", "استشارة تقنية سريعة", 70, 160, "خلال اليوم"],
+        ["تطوير وتقنية", "إعادة هيكلة واجهة قديمة", 260, 640, "3–5 أيام"]
+      ];
+      return bases.map(([cat, title, min, max, eta], i) => ({
+        id: "srv_" + (i + 1),
+        category: cat,
+        title, min, max, eta,
+        visible: true,
+        color: ["#4f46e5", "#0d9488", "#0284c7", "#7c3aed"][i % 4]
+      }));
+    }
+
+    function defaultState() {
+      return {
+        settings: {
+          storeName: "مُجرّب",
+          storeDesc: "منصة خدمات رقمية وطلابية وتقنية سريعة",
+          banner: "خصم 10% بكود MUJ10 • التواصل الحصري عبر سناب t1seq_h",
+          snap: "t1seq_h",
+          webhookUrl: "",
+          pinSalt: "muj_salt_2026",
+          pinHash: "c675021b07d73f3339d7924f275c6509128e882b88a8797e879538410c215573"
+        },
+        services: buildInitialServices(),
+        coupons: [{ code: "MUJ10", discount: 10, active: true }],
+        appliedCoupon: "MUJ10",
+        favorites: [],
+        cart: [],
+        orders: [],
+        supportTickets: [],
+        logs: [{ time: new Date().toLocaleString("ar-SA"), text: "تم تهيئة المنصة بحماية محلية معززة" }]
+      };
+    }
+
+    let state = loadState();
+    let activeCategory = "الكل";
+    let favOnly = false;
+    let adminUnlocked = false;
+    let activeTab = "orders";
+    let failedAttempts = 0;
+    let lockUntil = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed, settings: { ...defaultState().settings, ...(parsed.settings || {}) } };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function logActivity(text) {
+      state.logs.unshift({ time: new Date().toLocaleString("ar-SA"), text });
+      state.logs = state.logs.slice(0, 80);
+      saveState();
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function showSplash() { document.getElementById("splashScreen").classList.remove("hidden"); }
+    function enterApp() { document.getElementById("splashScreen").classList.add("hidden"); }
+
+    function svgThumb(cat, color) {
+      if (cat === "الخدمات الطلابية") return `<svg width="78" height="60" viewBox="0 0 80 60" fill="none"><rect x="16" y="10" width="48" height="40" rx="8" fill="#fff" stroke="${color}" stroke-width="2.5"/><path d="M26 23h28M26 32h20M26 40h14" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+      if (cat === "التصميم والمونتاج") return `<svg width="78" height="60" viewBox="0 0 80 60" fill="none"><circle cx="40" cy="30" r="18" fill="#fff" stroke="${color}" stroke-width="2.5"/><polygon points="36,22 49,30 36,38" fill="${color}"/></svg>`;
+      if (cat === "الباقات الجاهزة") return `<svg width="78" height="60" viewBox="0 0 80 60" fill="none"><rect x="18" y="16" width="44" height="30" rx="7" fill="#fff" stroke="${color}" stroke-width="2.5"/><path d="M18 26h44M40 16v30" stroke="${color}" stroke-width="2.5"/></svg>`;
+      return `<svg width="78" height="60" viewBox="0 0 80 60" fill="none"><rect x="16" y="13" width="48" height="34" rx="7" fill="#fff" stroke="${color}" stroke-width="2.5"/><path d="M31 25l-7 5 7 5M49 25l7 5-7 5M43 22l-6 16" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    }
+
+    function renderChips() {
+      document.getElementById("catChips").innerHTML = CATEGORIES.map(c =>
+        `<button class="chip ${c === activeCategory ? "active" : ""}" onclick="setCategory('${esc(c)}')">${esc(c)}</button>`
+      ).join("");
+    }
+
+    function setCategory(c) { activeCategory = c; renderChips(); renderServices(); }
+    function toggleFavOnly() { favOnly = !favOnly; document.getElementById("favBtn").classList.toggle("btn-primary", favOnly); renderServices(); }
+    function toggleFav(id) {
+      const idx = state.favorites.indexOf(id);
+      if (idx >= 0) state.favorites.splice(idx, 1); else state.favorites.push(id);
+      saveState(); renderServices();
+    }
+
+    function renderServices() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+      let list = state.services.filter(s => s.visible);
+      if (activeCategory !== "الكل") list = list.filter(s => s.category === activeCategory);
+      if (favOnly) list = list.filter(s => state.favorites.includes(s.id));
+      if (q) list = list.filter(s => s.title.toLowerCase().includes(q) || s.category.toLowerCase().includes(q));
+      if (sort === "asc") list.sort((a, b) => a.min - b.min);
+      if (sort === "desc") list.sort((a, b) => b.min - a.min);
+
+      document.getElementById("resultsCount").textContent = `عدد الخدمات المعروضة: ${list.length}`;
+      document.getElementById("servicesGrid").innerHTML = list.map(s => {
+        const isFav = state.favorites.includes(s.id);
+        return `
+          <article class="card">
+            <div class="thumb">
+              ${HOT_IDS.has(s.id) ? `<span class="hot-tag">الأكثر طلباً</span>` : ""}
+              ${svgThumb(s.category, s.color)}
+            </div>
+            <div class="card-body">
+              <span class="badge">${esc(s.category)}</span>
+              <strong>${esc(s.title)}</strong>
+              <span class="muted">التنفيذ: ${esc(s.eta || "24–48 ساعة")}</span>
+              <div class="price">${s.min} – ${s.max} ر.س</div>
+              <div class="row" style="margin-top:auto;">
+                <button class="btn btn-primary" style="flex:1;" onclick="addToCart('${esc(s.id)}')">أضف للطلب</button>
+                <button class="btn" onclick="toggleFav('${esc(s.id)}')">${isFav ? "★" : "☆"}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function calcEstimate() {
+      const [minB, maxB] = document.getElementById("calcType").value.split(",").map(Number);
+      const mult = Number(document.getElementById("calcScreens").value);
+      const extra = (document.getElementById("calcAuth").checked ? 400 : 0) + (document.getElementById("calcChat").checked ? 600 : 0);
+      const min = Math.round((minB * mult + extra) / 50) * 50;
+      const max = Math.round((maxB * mult + extra * 1.4) / 50) * 50;
+      document.getElementById("calcResult").textContent = `${min.toLocaleString()} – ${max.toLocaleString()} ر.س`;
+      return { min, max };
+    }
+
+    function addCalcToCart() {
+      const { min, max } = calcEstimate();
+      const label = document.getElementById("calcType").selectedOptions[0].text;
+      state.cart.push({ id: "calc_" + Date.now(), title: "تقدير تطبيق: " + label, min, max, qty: 1, color: "#0d9488" });
+      saveState(); updateCartBadge(); toast("تمت إضافة التقدير للسلة");
+    }
+
+    function addToCart(id) {
+      const s = state.services.find(x => x.id === id);
+      if (!s) return;
+      const found = state.cart.find(x => x.id === id);
+      if (found) found.qty += 1; else state.cart.push({ id: s.id, title: s.title, min: s.min, max: s.max, qty: 1, color: s.color });
+      saveState(); updateCartBadge(); toast("أُضيف إلى السلة");
+    }
+
+    function updateCartBadge() {
+      const total = state.cart.reduce((a, b) => a + b.qty, 0);
+      document.getElementById("cartCount").textContent = total;
+      document.getElementById("cartCountMobile").textContent = total;
+    }
+
+    function openCart() { renderCart(); document.getElementById("cartBackdrop").classList.add("open"); }
+    function closeCart() { document.getElementById("cartBackdrop").classList.remove("open"); }
+    function openSupport() { document.getElementById("supportBackdrop").classList.add("open"); }
+    function closeSupport() { document.getElementById("supportBackdrop").classList.remove("open"); }
+
+    function applyCoupon() {
+      const code = document.getElementById("couponInput").value.trim().toUpperCase();
+      const found = state.coupons.find(c => c.active && c.code.toUpperCase() === code);
+      if (!found) return toast("الكود غير صالح أو غير مفعل");
+      state.appliedCoupon = found.code;
+      saveState(); renderCart(); toast(`تم تطبيق خصم ${found.discount}%`);
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartItems");
+      if (!state.cart.length) {
+        box.innerHTML = `<p class="muted">السلة فارغة حالياً.</p>`;
+      } else {
+        box.innerHTML = state.cart.map((item, idx) => `
+          <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;">
+            <div><strong>${esc(item.title)}</strong><div class="muted">${item.min} – ${item.max} ر.س × ${item.qty}</div></div>
+            <div class="row"><button class="btn" onclick="changeQty(${idx}, -1)">-</button><button class="btn" onclick="changeQty(${idx}, 1)">+</button></div>
+          </div>
+        `).join("");
+      }
+      document.getElementById("couponInput").value = state.appliedCoupon || "";
+      const minSum = state.cart.reduce((a, b) => a + b.min * b.qty, 0);
+      const maxSum = state.cart.reduce((a, b) => a + b.max * b.qty, 0);
+      const coupon = state.coupons.find(c => c.active && c.code === state.appliedCoupon);
+      const factor = coupon ? (100 - coupon.discount) / 100 : 1;
+      document.getElementById("cartTotals").innerHTML = `
+        <div>الإجمالي التقديري: <strong>${minSum} – ${maxSum} ر.س</strong></div>
+        <div>بعد الكوبون (${coupon ? esc(coupon.code) + " -" + coupon.discount + "%" : "لا يوجد"}): <strong>${Math.round(minSum * factor)} – ${Math.round(maxSum * factor)} ر.س</strong></div>
+      `;
+    }
+
+    function changeQty(idx, delta) {
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveState(); updateCartBadge(); renderCart();
+    }
+
+    async function submitOrder() {
+      if (!state.cart.length) return toast("أضف خدمة أولاً");
+      const name = document.getElementById("orderName").value.trim() || "عميل";
+      const type = document.getElementById("orderType").value.trim() || "عام";
+      const notes = document.getElementById("orderNotes").value.trim();
+      const order = {
+        id: "ORD-" + Date.now().toString().slice(-5),
+        name, type, notes,
+        coupon: state.appliedCoupon || "بدون",
+        status: "جديد",
+        items: state.cart.map(x => `${x.title} (×${x.qty})`)
+      };
+      state.orders.unshift(order);
+      logActivity(`طلب جديد ${order.id} باسم ${name}`);
+      saveState();
+
+      const summary = `طلب مُجرّب (${order.id})\nالاسم: ${name}\nالنوع: ${type}\nالعناصر: ${order.items.join("، ")}\nالكوبون: ${order.coupon}\nملاحظات: ${notes || "لا يوجد"}`;
+      try { await navigator.clipboard.writeText(summary); } catch {}
+      toast("تم حفظ الطلب ونسخ الملخص");
+      window.open(`https://www.snapchat.com/add/${encodeURIComponent(state.settings.snap)}`, "_blank", "noopener noreferrer");
+    }
+
+    async function sendSupportRequest() {
+      const name = document.getElementById("supName").value.trim() || "عميل";
+      const email = document.getElementById("supEmail").value.trim();
+      const phone = document.getElementById("supPhone").value.trim();
+      const msg = document.getElementById("supMsg").value.trim() || "أبي أتواصل معكم.";
+      if (!email && !phone) return toast("اكتب بريدك أو رقم جوالك");
+
+      const ticket = {
+        id: "SUP-" + Date.now().toString().slice(-5),
+        time: new Date().toLocaleString("ar-SA"),
+        name, email, phone, msg, status: "جديد"
+      };
+      state.supportTickets.unshift(ticket);
+      logActivity(`رسالة سماعة ${ticket.id} (${phone || email})`);
+      saveState();
+
+      let sentRemote = false;
+      const url = (state.settings.webhookUrl || "").trim();
+      if (url && /^https:\/\/(api\.web3forms\.com|formspree\.io)\//i.test(url)) {
+        try {
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ subject: `مُجرّب - طلب تواصل ${ticket.id}`, name, email, phone, message: msg })
+          });
+          sentRemote = res.ok;
+        } catch {}
+      }
+
+      const summary = `طلب تواصل مُجرّب (${ticket.id})\nالاسم: ${name}\nالبريد: ${email || "-"}\nالجوال: ${phone || "-"}\nالرسالة: ${msg}`;
+      try { await navigator.clipboard.writeText(summary); } catch {}
+      toast(sentRemote ? "تم الإرسال لبريدك/نموذجك ونسخ الملخص" : "تم حفظ الطلب محلياً ونسخ الملخص");
+      window.open(`https://www.snapchat.com/add/${encodeURIComponent(state.settings.snap)}`, "_blank", "noopener noreferrer");
+    }
+
+    function openAdmin() {
+      document.getElementById("adminBackdrop").classList.add("open");
+      document.getElementById("adminLock").style.display = adminUnlocked ? "none" : "block";
+      document.getElementById("adminBody").style.display = adminUnlocked ? "block" : "none";
+      if (adminUnlocked) renderTab();
+    }
+
+    function closeAdmin() { document.getElementById("adminBackdrop").classList.remove("open"); }
+
+    async function unlockAdmin() {
+      const now = Date.now();
+      if (now < lockUntil) {
+        const sec = Math.ceil((lockUntil - now) / 1000);
+        document.getElementById("lockStatus").textContent = `مقفل مؤقتاً، انتظر ${sec} ثانية.`;
+        return;
+      }
+      const pin = document.getElementById("pinInput").value.trim();
+      const digest = await hashPin(pin, state.settings.pinSalt);
+      if (digest !== state.settings.pinHash) {
+        failedAttempts += 1;
+        if (failedAttempts >= 4) { lockUntil = Date.now() + 60000; failedAttempts = 0; }
+        document.getElementById("lockStatus").textContent = "رمز PIN غير صحيح.";
+        return;
+      }
+      failedAttempts = 0;
+      adminUnlocked = true;
+      logActivity("دخول لوحة الإدارة");
+      openAdmin();
+    }
+
+    function switchTab(tab) { activeTab = tab; renderTab(); }
+
+    function renderTab() {
+      const el = document.getElementById("tabContent");
+      if (activeTab === "orders") {
+        el.innerHTML = `<table><thead><tr><th>الطلب</th><th>العميل</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>` +
+          state.orders.map((o, i) => `<tr><td>${esc(o.id)}</td><td>${esc(o.name)}</td><td>
+            <select onchange="setOrderStatus(${i}, this.value)">
+              ${["جديد", "قيد التنفيذ", "مكتمل"].map(st => `<option ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+            </select>
+          </td><td><button class="btn btn-danger" onclick="delOrder(${i})">حذف</button></td></tr>`).join("") + `</tbody></table>`;
+      } else if (activeTab === "support") {
+        el.innerHTML = `<table><thead><tr><th>الرقم</th><th>البريد</th><th>الجوال</th><th>الرسالة</th></tr></thead><tbody>` +
+          state.supportTickets.map(t => `<tr><td>${esc(t.id)}</td><td>${esc(t.email || "-")}</td><td>${esc(t.phone || "-")}</td><td>${esc(t.msg)}</td></tr>`).join("") + `</tbody></table>`;
+      } else if (activeTab === "services") {
+        el.innerHTML = `
+          <div class="row" style="margin-bottom:10px;">
+            <input id="newTitle" placeholder="اسم الخدمة" />
+            <select id="newCat">${CATEGORIES.slice(1).map(c => `<option>${esc(c)}</option>`).join("")}</select>
+            <input id="newMin" type="number" placeholder="من" style="width:90px;" />
+            <input id="newMax" type="number" placeholder="إلى" style="width:90px;" />
+            <button class="btn btn-primary" onclick="addService()">إضافة</button>
+          </div>
+          <table><thead><tr><th>الخدمة</th><th>القسم</th><th>الحالة</th><th>تحكم</th></tr></thead><tbody>` +
+          state.services.map((s, i) => `<tr><td>${esc(s.title)}</td><td>${esc(s.category)}</td><td>${s.visible ? "ظاهر" : "مخفي"}</td><td class="row">
+            <button class="btn" onclick="toggleSrv(${i})">إخفاء/إظهار</button>
+            <button class="btn btn-danger" onclick="delSrv(${i})">حذف</button>
+          </td></tr>`).join("") + `</tbody></table>`;
+      } else if (activeTab === "coupons") {
+        el.innerHTML = `
+          <div class="row" style="margin-bottom:10px;">
+            <input id="bannerEdit" value="${esc(state.settings.banner)}" />
+            <button class="btn btn-primary" onclick="saveBanner()">حفظ الشريط</button>
+          </div>
+          <div class="row" style="margin-bottom:10px;">
+            <input id="cpCode" placeholder="كود" />
+            <input id="cpDisc" type="number" placeholder="نسبة %" style="width:110px;" />
+            <button class="btn btn-accent" onclick="addCoupon()">إضافة كوبون</button>
+          </div>
+          <table><thead><tr><th>الكود</th><th>الخصم</th><th>الحالة</th><th>تحكم</th></tr></thead><tbody>` +
+          state.coupons.map((c, i) => `<tr><td>${esc(c.code)}</td><td>${c.discount}%</td><td>${c.active ? "مفعل" : "معطل"}</td><td class="row">
+            <button class="btn" onclick="toggleCoupon(${i})">تبديل</button>
+            <button class="btn btn-danger" onclick="delCoupon(${i})">حذف</button>
+          </td></tr>`).join("") + `</tbody></table>`;
+      } else if (activeTab === "backup") {
+        el.innerHTML = `<div class="row">
+          <button class="btn btn-primary" onclick="exportJson()">تصدير JSON</button>
+          <input type="file" accept=".json" onchange="importJson(event)" style="width:auto;" />
+          <button class="btn btn-danger" onclick="resetDefault()">استعادة الافتراضي</button>
+        </div>`;
+      } else if (activeTab === "settings") {
+        el.innerHTML = `<div class="row" style="flex-direction:column;align-items:stretch;">
+          <input id="setName" value="${esc(state.settings.storeName)}" placeholder="اسم المتجر" />
+          <input id="setDesc" value="${esc(state.settings.storeDesc)}" placeholder="الوصف" />
+          <input id="setSnap" value="${esc(state.settings.snap)}" placeholder="يوزر سناب" />
+          <input id="setWebhook" value="${esc(state.settings.webhookUrl || "")}" placeholder="رابط Web3Forms أو Formspree (اختياري لاستقبال رسائل السماعة)" />
+          <input id="setPin" type="password" placeholder="رمز PIN جديد (اتركه فارغاً للإبقاء على الحالي)" />
+          <button class="btn btn-primary" onclick="saveSettings()">حفظ الإعدادات</button>
+        </div>`;
+      } else {
+        el.innerHTML = state.logs.map(l => `<div style="border-bottom:1px solid var(--line);padding:6px 0;"><strong>${esc(l.time)}</strong> — ${esc(l.text)}</div>`).join("");
+      }
+    }
+
+    function setOrderStatus(i, st) { state.orders[i].status = st; logActivity(`تحديث حالة ${state.orders[i].id} إلى ${st}`); renderTab(); }
+    function delOrder(i) { logActivity(`حذف الطلب ${state.orders[i].id}`); state.orders.splice(i, 1); saveState(); renderTab(); }
+    function addService() {
+      const title = document.getElementById("newTitle").value.trim();
+      const category = document.getElementById("newCat").value;
+      const min = Number(document.getElementById("newMin").value) || 50;
+      const max = Number(document.getElementById("newMax").value) || 120;
+      if (!title) return;
+      state.services.unshift({ id: "srv_" + Date.now(), category, title, min, max, eta: "24–48 ساعة", visible: true, color: "#4f46e5" });
+      logActivity(`إضافة خدمة: ${title}`); saveState(); renderServices(); renderTab();
+    }
+    function toggleSrv(i) { state.services[i].visible = !state.services[i].visible; saveState(); renderServices(); renderTab(); }
+    function delSrv(i) { logActivity(`حذف خدمة: ${state.services[i].title}`); state.services.splice(i, 1); saveState(); renderServices(); renderTab(); }
+    function saveBanner() { state.settings.banner = document.getElementById("bannerEdit").value.trim(); logActivity("تعديل الشريط الإعلاني"); applySettingsUI(); saveState(); toast("تم الحفظ"); }
+    function addCoupon() {
+      const code = document.getElementById("cpCode").value.trim().toUpperCase();
+      const discount = Math.min(90, Math.max(1, Number(document.getElementById("cpDisc").value) || 10));
+      if (!code) return;
+      state.coupons.push({ code, discount, active: true }); logActivity(`إضافة كوبون ${code}`); saveState(); renderTab();
+    }
+    function toggleCoupon(i) { state.coupons[i].active = !state.coupons[i].active; saveState(); renderTab(); }
+    function delCoupon(i) { state.coupons.splice(i, 1); saveState(); renderTab(); }
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "mujarrab-backup.json"; a.click();
+    }
+    function importJson(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          state = { ...defaultState(), ...JSON.parse(r.result) };
+          saveState(); applySettingsUI(); renderServices(); updateCartBadge(); renderTab(); toast("تم الاستيراد");
+        } catch { toast("ملف غير صالح"); }
+      };
+      r.readAsText(file);
+    }
+    function resetDefault() {
+      state = defaultState(); saveState(); applySettingsUI(); renderChips(); renderServices(); updateCartBadge(); renderTab(); toast("تمت الاستعادة");
+    }
+    async function saveSettings() {
+      state.settings.storeName = document.getElementById("setName").value.trim() || "مُجرّب";
+      state.settings.storeDesc = document.getElementById("setDesc").value.trim() || state.settings.storeDesc;
+      state.settings.snap = document.getElementById("setSnap").value.trim() || "t1seq_h";
+      state.settings.webhookUrl = document.getElementById("setWebhook").value.trim();
+      const newPin = document.getElementById("setPin").value.trim();
+      if (newPin) {
+        const salt = crypto.randomUUID().replace(/-/g, "").slice(0, 12);
+        state.settings.pinSalt = salt;
+        state.settings.pinHash = await hashPin(newPin, salt);
+      }
+      logActivity("تحديث الإعدادات والأمان"); saveState(); applySettingsUI(); toast("تم حفظ الإعدادات");
+    }
+    function applySettingsUI() {
+      document.getElementById("bannerText").textContent = state.settings.banner;
+      document.getElementById("storeName").textContent = state.settings.storeName;
+      document.getElementById("storeDesc").textContent = state.settings.storeDesc;
+    }
+    function resetView() { activeCategory = "الكل"; favOnly = false; document.getElementById("searchInput").value = ""; renderChips(); renderServices(); }
+
+    applySettingsUI(); renderChips(); renderServices(); calcEstimate(); updateCartBadge();
+  </script>
+</body>
+</html>
