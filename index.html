@@ -474,7 +474,7 @@
         <button class="btn" onclick="closeAdmin()">إغلاق</button>
       </div>
       <div id="adminLock">
-        <p class="muted">أدخل رمز PIN للدخول (الافتراضي: 2026 — يُنصح بتغييره من الإعدادات)</p>
+        <p class="muted">أدخل رمز PIN للدخول (الافتراضي: 1413 — يُنصح بتغييره من الإعدادات)</p>
         <div class="row">
           <input id="pinInput" type="password" placeholder="رمز PIN" />
           <button class="btn btn-primary" onclick="unlockAdmin()">دخول</button>
@@ -501,7 +501,7 @@
   <script>
     const CATEGORIES = ["الكل", "الخدمات الطلابية", "التصميم والمونتاج", "الباقات الجاهزة", "تطوير وتقنية"];
     const HOT_IDS = new Set(["srv_1", "srv_2", "srv_18", "srv_31", "srv_46"]);
-    const STORAGE_KEY = "mujarrab_v2_state";
+    const STORAGE_KEY = "mujarrab_v3_state";
 
     function esc(str) {
       return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
