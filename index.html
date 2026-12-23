@@ -22,14 +22,13 @@
   <div class="box">
     <h2>لوحة إدارة مُجرّب (مستقلة)</h2>
     <div id="lock">
-      <p>أدخل رمز PIN للدخول (الافتراضي: <strong>1413</strong>)</p>
+      <p>أدخل رمز PIN للدخول (الافتراضي: <strong>2026</strong>)</p>
       <div class="row">
-        <input id="pin" type="password" inputmode="numeric" placeholder="1413" />
+        <input id="pin" type="password" inputmode="numeric" placeholder="2026" />
         <button onclick="login()">دخول</button>
       </div>
       <div id="err" class="msg"></div>
     </div>
-
     <div id="panel" style="display:none">
       <div class="tabs">
         <button class="sec" onclick="tab='orders';render()">الطلبات</button>
@@ -41,128 +40,38 @@
       <div id="content"></div>
     </div>
   </div>
-
   <script>
     const KEY = "mujarrab_v2_state";
-    const PIN_KEY = "mujarrab_admin_pin";
     let tab = "orders";
-
-    function getPin() {
-      return localStorage.getItem(PIN_KEY) || "1413";
-    }
-
-    function login() {
-      const val = document.getElementById("pin").value.trim();
-      if (val === getPin()) {
-        document.getElementById("lock").style.display = "none";
-        document.getElementById("panel").style.display = "block";
-        document.getElementById("err").textContent = "";
-        render();
-      } else {
-        document.getElementById("err").textContent = "رمز PIN غير صحيح";
-      }
-    }
-
-    function logout() {
-      document.getElementById("panel").style.display = "none";
-      document.getElementById("lock").style.display = "block";
-      document.getElementById("pin").value = "";
-    }
-
-    function loadState() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(KEY)) || {};
-        return {
-          orders: Array.isArray(raw.orders) ? raw.orders : [],
-          support: Array.isArray(raw.support) ? raw.support : []
-        };
-      } catch {
-        return { orders: [], support: [] };
-      }
-    }
-
-    function saveState(state) {
-      localStorage.setItem(KEY, JSON.stringify(state));
-    }
-
-    function updateOrderStatus(idx, status) {
-      const st = loadState();
-      if (!st.orders[idx]) return;
-      st.orders[idx].status = status;
-      saveState(st);
+    function load(){ try{return JSON.parse(localStorage.getItem(KEY))||{};}catch{return {};} }
+    function save(d){ localStorage.setItem(KEY,JSON.stringify(d)); }
+    function login(){
+      const v = document.getElementById("pin").value.trim();
+      if(v !== "2026"){ document.getElementById("err").textContent = "رمز PIN غير صحيح (استخدم 2026)"; return; }
+      sessionStorage.setItem("muj_adm","1");
+      document.getElementById("lock").style.display="none";
+      document.getElementById("panel").style.display="block";
       render();
     }
-
-    function deleteItem(type, idx) {
-      const st = loadState();
-      st[type].splice(idx, 1);
-      saveState(st);
-      render();
-    }
-
-    function savePin() {
-      const next = document.getElementById("newPin").value.trim();
-      if (next.length < 4) return alert("اكتب رمزاً من 4 أرقام على الأقل");
-      localStorage.setItem(PIN_KEY, next);
-      alert("تم تحديث رمز الدخول");
-    }
-
-    function exportJson() {
-      const data = JSON.stringify(loadState(), null, 2);
-      const blob = new Blob([data], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "mujarrab-backup.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function esc(s) {
-      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-
-    function render() {
-      const st = loadState();
-      const box = document.getElementById("content");
-
-      if (tab === "orders") {
-        if (!st.orders.length) {
-          box.innerHTML = "<p>لا توجد طلبات مسجلة حالياً.</p>";
-          return;
-        }
-        box.innerHTML = `<table><thead><tr><th>العميل</th><th>التفاصيل</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>` +
-          st.orders.map((o, i) => `
-            <tr>
-              <td>${esc(o.name || o.customer || "طلب #" + (i + 1))}</td>
-              <td>${esc(o.details || o.item || JSON.stringify(o))}</td>
-              <td>
-                <select onchange="updateOrderStatus(${i}, this.value)">
-                  ${["جديد","قيد التنفيذ","مكتمل","ملغي"].map(s => `<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
-                </select>
-              </td>
-              <td><button class="del" onclick="deleteItem('orders', ${i})">حذف</button></td>
-            </tr>`).join("") + `</tbody></table>`;
-      } else if (tab === "support") {
-        if (!st.support.length) {
-          box.innerHTML = "<p>لا توجد رسائل مسجلة حالياً.</p>";
-          return;
-        }
-        box.innerHTML = `<table><thead><tr><th>المرسل</th><th>الرسالة</th><th>إجراء</th></tr></thead><tbody>` +
-          st.support.map((m, i) => `
-            <tr>
-              <td>${esc(m.name || m.phone || "رسالة #" + (i + 1))}</td>
-              <td>${esc(m.message || m.text || JSON.stringify(m))}</td>
-              <td><button class="del" onclick="deleteItem('support', ${i})">حذف</button></td>
-            </tr>`).join("") + `</tbody></table>`;
+    function logout(){ sessionStorage.removeItem("muj_adm"); location.reload(); }
+    function esc(s){ return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+    function render(){
+      const d = load(); d.orders ||= []; d.supportTickets ||= []; d.settings ||= {snap:"t1seq_h",webhookUrl:""};
+      const el = document.getElementById("content");
+      if(tab==="orders"){
+        el.innerHTML = "<table><tr><th>الطلب</th><th>العميل</th><th>الحالة</th><th>حذف</th></tr>" +
+          d.orders.map((o,i)=>`<tr><td>${esc(o.id)}</td><td>${esc(o.name)}</td><td>${esc(o.status)}</td><td><button class='del' onclick='delOrder(${i})'>حذف</button></td></tr>`).join("") + "</table>";
+      } else if(tab==="support"){
+        el.innerHTML = "<table><tr><th>الرقم</th><th>البريد</th><th>الجوال</th><th>الرسالة</th></tr>" +
+          d.supportTickets.map(t=>`<tr><td>${esc(t.id)}</td><td>${esc(t.email||"-")}</td><td>${esc(t.phone||"-")}</td><td>${esc(t.msg)}</td></tr>`).join("") + "</table>";
       } else {
-        box.innerHTML = `
-          <div class="row">
-            <input id="newPin" type="password" inputmode="numeric" placeholder="رمز PIN جديد" />
-            <button onclick="savePin()">حفظ الرمز</button>
-          </div>`;
+        el.innerHTML = `<div class="row"><input id="snap" value="${esc(d.settings.snap||"t1seq_h")}" placeholder="يوزر سناب"/><input id="wh" value="${esc(d.settings.webhookUrl||"")}" placeholder="رابط Web3Forms أو Formspree"/><button onclick="saveSet()">حفظ</button></div>`;
       }
     }
+    function delOrder(i){ const d=load(); d.orders.splice(i,1); save(d); render(); }
+    function saveSet(){ const d=load(); d.settings.snap=document.getElementById("snap").value.trim()||"t1seq_h"; d.settings.webhookUrl=document.getElementById("wh").value.trim(); save(d); alert("تم الحفظ"); }
+    function exportJson(){ const b=new Blob([JSON.stringify(load(),null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="mujarrab-backup.json"; a.click(); }
+    if(sessionStorage.getItem("muj_adm")==="1"){ document.getElementById("lock").style.display="none"; document.getElementById("panel").style.display="block"; render(); }
   </script>
 </body>
 </html>
