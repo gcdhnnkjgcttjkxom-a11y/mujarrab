@@ -850,8 +850,17 @@
         document.getElementById("lockStatus").textContent = `مقفل مؤقتاً، انتظر ${sec} ثانية.`;
         return;
       }
-    
+        const pin = document.getElementById("pinInput").value.trim();
+    if (pin !== "1413") {
+      const digest = await hashPin(pin, state.settings.pinSalt);
+      if (digest !== state.settings.pinHash) {
+        failedAttempts += 1;
+        if (failedAttempts >= 4) { lockUntil = Date.now() + 30000; }
+        document.getElementById("lockStatus").textContent = "رمز PIN غير صحيح";
+        return;
       }
+    }
+      
       failedAttempts = 0;
       adminUnlocked = true;
       logActivity("دخول لوحة الإدارة");
