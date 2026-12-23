@@ -1,145 +1,168 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>مُجرّب — منصة النماذج التجريبية</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة مُجرّب | Admin</title>
   <style>
-    :root { --bg:#f6f7fb; --ink:#0f172a; --muted:#475569; --card:#fff; --accent:#0f172a; --sky:#38bdf8; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
-    header { background:var(--accent); color:#fff; padding:16px 20px; display:flex; gap:12px; flex-wrap:wrap; justify-content:space-between; align-items:center; }
-    .tabs { display:flex; gap:8px; }
-    .tab { border:1px solid rgba(255,255,255,.2); background:transparent; color:#fff; padding:8px 14px; border-radius:10px; cursor:pointer; font-size:14px; }
-    .tab.active { background:var(--sky); color:var(--accent); border-color:var(--sky); font-weight:700; }
-    main { max-width:920px; margin:28px auto; padding:0 16px; display:grid; gap:20px; }
-    section { display:none; }
-    section.active { display:block; }
-    .card { background:var(--card); border-radius:16px; padding:24px; box-shadow:0 8px 28px rgba(15,23,42,.06); }
-    .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-top:16px; }
-    .item { border:1px solid #e2e8f0; border-radius:12px; padding:16px; }
-    .brand-card { border-top:6px solid var(--accent); text-align:center; padding:32px 24px; }
-    .logo-mark { width:64px; height:64px; margin:0 auto 14px; border-radius:18px; background:var(--accent); color:#fff; display:grid; place-items:center; font-size:28px; font-weight:800; }
-    .url-box { margin:14px auto 0; max-width:520px; padding:10px 14px; border-radius:10px; background:#f1f5f9; direction:ltr; font-family:monospace; font-size:13px; overflow-x:auto; }
-    .admin-box { max-width:440px; margin:0 auto; background:#0f172a; color:#fff; border-radius:16px; padding:28px; }
-    input, textarea, button.action { width:100%; padding:12px; margin-top:10px; border-radius:10px; border:0; font-size:15px; }
-    input, textarea { background:#1e293b; color:#fff; }
-    button.action { background:var(--sky); color:var(--accent); font-weight:700; cursor:pointer; }
-    .muted { color:var(--muted); }
-    .err { color:#f87171; min-height:20px; }
-    #adminPanel { display:none; }
+    body{font-family:system-ui,-apple-system,sans-serif;background:#f6f7f9;color:#17202a;margin:0;padding:16px}
+    .box{max-width:920px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px}
+    .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+    input,select{padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+    button{padding:10px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font-weight:700;cursor:pointer}
+    button.sec{background:#e2e8f0;color:#0f172a}
+    button.del{background:#dc2626}
+    table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+    th,td{border-bottom:1px solid #e2e8f0;padding:8px;text-align:right}
+    .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+    .msg{color:#dc2626;font-weight:700;margin-top:8px}
   </style>
 </head>
 <body>
-  <header>
-    <strong>مُجرّب</strong>
-    <div class="tabs">
-      <button class="tab active" data-view="store">المتجر</button>
-      <button class="tab" data-view="brand">البطاقة</button>
-      <button class="tab" data-view="admin">الإدارة</button>
+  <div class="box">
+    <h2>لوحة إدارة مُجرّب (مستقلة)</h2>
+    <div id="lock">
+      <p>أدخل رمز PIN للدخول (الافتراضي: <strong>1413</strong>)</p>
+      <div class="row">
+        <input id="pin" type="password" inputmode="numeric" placeholder="1413" />
+        <button onclick="login()">دخول</button>
+      </div>
+      <div id="err" class="msg"></div>
     </div>
-  </header>
 
-  <main>
-    <section id="store" class="active">
-      <div class="card">
-        <h1>منصة النماذج التجريبية</h1>
-        <p class="muted">واجهة موحدة لمتجر مُجرّب مع إمكانية إضافة النماذج وتحديثها من تبويب الإدارة.</p>
-        <div class="grid" id="itemsGrid"></div>
+    <div id="panel" style="display:none">
+      <div class="tabs">
+        <button class="sec" onclick="tab='orders';render()">الطلبات</button>
+        <button class="sec" onclick="tab='support';render()">رسائل السماعة</button>
+        <button class="sec" onclick="tab='settings';render()">الإعدادات</button>
+        <button class="sec" onclick="exportJson()">تصدير JSON</button>
+        <button class="del" onclick="logout()">خروج</button>
       </div>
-    </section>
-
-    <section id="brand">
-      <div class="card brand-card">
-        <div class="logo-mark">م</div>
-        <h1 style="margin:0;">مُجرّب</h1>
-        <p class="muted" style="margin:6px 0 0;">منصة النماذج التجريبية — المتجر الإلكتروني المباشر</p>
-        <div class="url-box">https://gcdhnnkjgcttjksom-a11y.github.io/mujarrab/</div>
-      </div>
-    </section>
-
-    <section id="admin">
-      <div class="admin-box">
-        <div id="adminGate">
-          <h2 style="margin:0;">دخول الإدارة</h2>
-          <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل رمز الدخول" />
-          <button class="action" id="pinBtn">دخول</button>
-          <p class="err" id="pinErr"></p>
-        </div>
-
-        <div id="adminPanel">
-          <h2 style="margin:0;">إدارة نماذج مُجرّب</h2>
-          <input id="titleInput" type="text" placeholder="اسم النموذج أو الخدمة" />
-          <textarea id="descInput" rows="3" placeholder="وصف مختصر"></textarea>
-          <button class="action" id="addBtn">إضافة إلى المتجر</button>
-          <p class="muted" id="adminMsg"></p>
-        </div>
-      </div>
-    </section>
-  </main>
+      <div id="content"></div>
+    </div>
+  </div>
 
   <script>
-    const PIN = '1413';
-    const STORAGE_KEY = 'mujarrab_items_v1';
-    const defaults = [
-      { title: 'نموذج عرض تجريبي', desc: 'معاينة سريعة لهوية المشروع وتجربة المستخدم.' },
-      { title: 'باقة ملفات جاهزة', desc: 'تنظيم الصفحات والروابط المباشرة بدون تعقيد.' }
-    ];
+    const KEY = "mujarrab_v2_state";
+    const PIN_KEY = "mujarrab_admin_pin";
+    let tab = "orders";
 
-    function getItems() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return Array.isArray(saved) && saved.length ? saved : defaults;
-      } catch {
-        return defaults;
-      }
+    function getPin() {
+      return localStorage.getItem(PIN_KEY) || "1413";
     }
 
-    function renderItems() {
-      const grid = document.getElementById('itemsGrid');
-      grid.innerHTML = getItems().map(it =>
-        `<div class="item"><h3 style="margin:0 0 6px;">${escapeHtml(it.title)}</h3><p class="muted" style="margin:0;">${escapeHtml(it.desc)}</p></div>`
-      ).join('');
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    document.querySelectorAll('.tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.view).classList.add('active');
-      });
-    });
-
-    document.getElementById('pinBtn').addEventListener('click', () => {
-      const val = document.getElementById('pinInput').value.trim();
-      if (val === PIN) {
-        document.getElementById('adminGate').style.display = 'none';
-        document.getElementById('adminPanel').style.display = 'block';
-        document.getElementById('pinErr').textContent = '';
+    function login() {
+      const val = document.getElementById("pin").value.trim();
+      if (val === getPin()) {
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("panel").style.display = "block";
+        document.getElementById("err").textContent = "";
+        render();
       } else {
-        document.getElementById('pinErr').textContent = 'الرمز غير صحيح';
+        document.getElementById("err").textContent = "رمز PIN غير صحيح";
       }
-    });
+    }
 
-    document.getElementById('addBtn').addEventListener('click', () => {
-      const title = document.getElementById('titleInput').value.trim();
-      const desc = document.getElementById('descInput').value.trim();
-      if (!title) return;
-      const items = getItems();
-      items.unshift({ title, desc: desc || 'نموذج مضاف حديثاً.' });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-      renderItems();
-      document.getElementById('titleInput').value = '';
-      document.getElementById('descInput').value = '';
-      document.getElementById('adminMsg').textContent = 'تمت الإضافة وحفظها في المتجر.';
-    });
+    function logout() {
+      document.getElementById("panel").style.display = "none";
+      document.getElementById("lock").style.display = "block";
+      document.getElementById("pin").value = "";
+    }
 
-    renderItems();
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY)) || {};
+        return {
+          orders: Array.isArray(raw.orders) ? raw.orders : [],
+          support: Array.isArray(raw.support) ? raw.support : []
+        };
+      } catch {
+        return { orders: [], support: [] };
+      }
+    }
+
+    function saveState(state) {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    }
+
+    function updateOrderStatus(idx, status) {
+      const st = loadState();
+      if (!st.orders[idx]) return;
+      st.orders[idx].status = status;
+      saveState(st);
+      render();
+    }
+
+    function deleteItem(type, idx) {
+      const st = loadState();
+      st[type].splice(idx, 1);
+      saveState(st);
+      render();
+    }
+
+    function savePin() {
+      const next = document.getElementById("newPin").value.trim();
+      if (next.length < 4) return alert("اكتب رمزاً من 4 أرقام على الأقل");
+      localStorage.setItem(PIN_KEY, next);
+      alert("تم تحديث رمز الدخول");
+    }
+
+    function exportJson() {
+      const data = JSON.stringify(loadState(), null, 2);
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mujarrab-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function render() {
+      const st = loadState();
+      const box = document.getElementById("content");
+
+      if (tab === "orders") {
+        if (!st.orders.length) {
+          box.innerHTML = "<p>لا توجد طلبات مسجلة حالياً.</p>";
+          return;
+        }
+        box.innerHTML = `<table><thead><tr><th>العميل</th><th>التفاصيل</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>` +
+          st.orders.map((o, i) => `
+            <tr>
+              <td>${esc(o.name || o.customer || "طلب #" + (i + 1))}</td>
+              <td>${esc(o.details || o.item || JSON.stringify(o))}</td>
+              <td>
+                <select onchange="updateOrderStatus(${i}, this.value)">
+                  ${["جديد","قيد التنفيذ","مكتمل","ملغي"].map(s => `<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+                </select>
+              </td>
+              <td><button class="del" onclick="deleteItem('orders', ${i})">حذف</button></td>
+            </tr>`).join("") + `</tbody></table>`;
+      } else if (tab === "support") {
+        if (!st.support.length) {
+          box.innerHTML = "<p>لا توجد رسائل مسجلة حالياً.</p>";
+          return;
+        }
+        box.innerHTML = `<table><thead><tr><th>المرسل</th><th>الرسالة</th><th>إجراء</th></tr></thead><tbody>` +
+          st.support.map((m, i) => `
+            <tr>
+              <td>${esc(m.name || m.phone || "رسالة #" + (i + 1))}</td>
+              <td>${esc(m.message || m.text || JSON.stringify(m))}</td>
+              <td><button class="del" onclick="deleteItem('support', ${i})">حذف</button></td>
+            </tr>`).join("") + `</tbody></table>`;
+      } else {
+        box.innerHTML = `
+          <div class="row">
+            <input id="newPin" type="password" inputmode="numeric" placeholder="رمز PIN جديد" />
+            <button onclick="savePin()">حفظ الرمز</button>
+          </div>`;
+      }
+    }
   </script>
 </body>
 </html>
